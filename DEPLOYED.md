@@ -3,9 +3,9 @@
 | | |
 |---|---|
 | **Worker** | `tonydefazio-com` |
-| **Version ID** | `4a313218-3a05-44a1-a35e-e3f3b6c42903` |
-| **Deployed** | 2026-11-06 |
-| **Site version** | 1.15.0 |
+| **Version ID** | `b38f5dde-4c44-4912-82f2-68e15aace5b6` |
+| **Deployed** | 2026-12-03 |
+| **Site version** | 1.17.0 |
 | **Commit** | see `git log` for the commit this file lands in |
 | **Account** | tony.defazio@gmail.com (`9915fb1a39095fa035bccfd49c9434d7`) |
 
@@ -595,6 +595,47 @@ Verified after, by `curl` with a cache-busting query: all six files byte-identic
 `www` byte-identical to `site/index.html`; nine `class="card"`; the `atp` label present; one
 `<script`, the JSON-LD block; masthead 1.11.2; 0 matches for `beacon.min.js`. The figure drift
 check run against the served page: the three known rows only.
+
+## 1.17.0 — 2026-12-03 — the Journal of Neuroendocrinology paper, under CC BY 4.0
+
+Version ID `b38f5dde-4c44-4912-82f2-68e15aace5b6`, deployed from the `jne-paper-pdf-7d1fdb`
+worktree through `tools/predeploy.py` (1.17.0 against a live 1.16.0). Two assets uploaded:
+`/index.html` and `/jne-2026-kisspeptin-calcium.pdf`. Tony asked for the paper to be served from
+his own site rather than hotlinked from PMC.
+
+**`site/` now holds a document this site did not produce.** `cv.pdf` and `resume.pdf` are Tony's
+own; this is Wiley's published version of record, copied in byte-for-byte and unmodified, and
+**CC BY 4.0 is the only thing that makes hosting it lawful** — being first author is not the
+permission. The footer's Publications column links it, and a new `.cite` block of fine print
+above the colophon carries what the license requires: all five authors, the journal, volume,
+issue, article number and year, the DOI, the PMC record, the copyright line, and `CC BY 4.0`
+named and linked. README §3 records what that link asserts. **The URL is cited by a resume
+outside this repository and must not move.**
+
+**Getting the file is the part that will bite the next person.** PMC does not serve that PDF to
+a plain `curl`: it answers with a 1,817-byte HTML interstitial titled "Preparing to download …"
+carrying a proof-of-work challenge, at HTTP 200, through a redirect to a `.pdf` filename — it
+looks exactly like success. Wiley's `pdfdirect` and Europe PMC both answer 403. The copy served
+here came from Tony's own `~/Downloads`, fetched in a browser. **Verify any replacement before
+committing it**: first bytes `%PDF`, `pdfinfo` reporting 15 pages, and `pdftotext` on page one
+showing the title, DeFazio first, and the Creative Commons Attribution notice.
+
+### Verified at the edge, 2026-12-03
+
+- `/jne-2026-kisspeptin-calcium.pdf` 200, `content-type: application/pdf`, **byte-identical to
+  `site/`** — MD5 `860e7a636cdabaed93fce51ad1f82098`, 5,642,113 bytes, `%PDF-1.7`, 15 pages, and
+  the served copy's page-one title read back off the live URL
+- `/cv.pdf` and `/resume.pdf` also still 200, `application/pdf`, byte-identical
+- `www` serves the paper too, 200 and `application/pdf`
+- `/` byte-identical to `site/index.html` (with `curl -sL`); masthead 1.17.0; 0 matches for
+  `beacon.min.js`; the PDF path appears twice in the page
+- `https://doi.org/10.1111/jne.70298` 302s to `onlinelibrary.wiley.com/doi/10.1111/jne.70298`,
+  which then answers `curl` with 403 — **that is Wiley's bot filter, not a dead link.** The PMC
+  record and the Creative Commons deed both answer 200.
+- The figure drift check reports its known rows only: `ga-h`, `ga-l`, `ga-y` ORPHAN, `ga-g`
+  DRIFTED, `ds-b` and `ga-d` UNUSED. **README §2 and `NEXT_SESSION.md` §6 both call the second
+  UNUSED row `ga-b`; the tool says `ds-b`.** Nothing in this deploy touched an SVG, so that
+  disagreement predates it — but one of the two is wrong and neither has been checked.
 
 ## 1.16.0 — 2026-11-18 — repro-neuro-endo, a new RepTimer icon, and a Review and AI group
 
