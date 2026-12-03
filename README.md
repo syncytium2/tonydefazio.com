@@ -50,7 +50,7 @@ rel="noopener"`), at Tony's request, so tonydefazio.com stays open behind it. Sa
 ## 1. What is here
 
 Everything in [`site/`](site/) is committed as-is — `index.html`, `thanks.html`, `robots.txt`,
-`sitemap.xml`, `cv.pdf` and `resume.pdf`. **There is no build step**, so
+`sitemap.xml`, `cv.pdf`, `resume.pdf` and `jne-2026-kisspeptin-calcium.pdf`. **There is no build step**, so
 `wrangler deploy` uploads exactly what is in the repository and no generated artifact can
 drift from source.
 
@@ -61,6 +61,9 @@ site/robots.txt     allow-all + sitemap pointer
 site/sitemap.xml    one URL
 site/cv.pdf         the redacted public CV (§3), 433 KB
 site/resume.pdf     the technical resume (§3), built in td-resume and copied in, 97 KB
+site/jne-2026-kisspeptin-calcium.pdf
+                    the 2026 Journal of Neuroendocrinology paper (§3), the
+                    publisher's version of record under CC BY 4.0, 5.4 MB
 ```
 
 `tools/make_public_cv.py` builds `site/cv.pdf` from the private CV. It is **not** a build step
@@ -224,12 +227,26 @@ GitHub to its own site and the number moved underneath the prose. Compute it ins
 python3 -c "import re,io;h=re.findall(r'href=\"(https?://[^\"]+)\"',io.open('site/index.html').read());print(len(set(h)))"
 ```
 
-**That command is `https?://` only, so it does not see `/cv.pdf` or `/resume.pdf`.** Both links
-are same-origin and relative, which is why adding them left the outbound count untouched — but
-they are still links that can 404, and the only links on the page whose targets are files in this
-repo rather than another site. Check them by hand: `curl -sI https://tonydefazio.com/cv.pdf` and
-`curl -sI https://tonydefazio.com/resume.pdf` should each be `200` with
-`content-type: application/pdf`.
+**That command is `https?://` only, so it does not see the three served PDFs.** `/cv.pdf`,
+`/resume.pdf` and `/jne-2026-kisspeptin-calcium.pdf` are same-origin and relative, which is why
+adding them left the outbound count untouched — but they are still links that can 404, and the
+only links on the page whose targets are files in this repo rather than another site. Check them
+by hand; each should be `200` with `content-type: application/pdf`:
+
+```bash
+for f in cv.pdf resume.pdf jne-2026-kisspeptin-calcium.pdf; do
+  curl -sI "https://tonydefazio.com/$f" | sed -n "1p;/[Cc]ontent-[Tt]ype/p" | tr '\n' ' '; echo "<- $f"
+done
+```
+
+**And the bytes, not just the header.** A PDF that answers 200 can still be the wrong or a
+truncated file, which no header shows:
+
+```bash
+for f in cv.pdf resume.pdf jne-2026-kisspeptin-calcium.pdf; do
+  curl -s "https://tonydefazio.com/$f" | cmp -s - "site/$f" && echo "SAME $f" || echo "DIFFERS $f"
+done
+```
 
 **Before deploying, check the inlined figures against their generator.** They are hand-pasted
 from the darkroom and nothing else links the two — the page's one structural weakness, and it
@@ -655,6 +672,47 @@ and what will make it wrong:
   courses.
 - **Every link in it goes to Tony's own sites, GitHub, Zenodo or NCBI**, and one is
   `tonydefazio.com/cv.pdf`. If the CV moves, the resume's link breaks with it.
+
+### The paper link, added 1.17.0 (2026-12-03)
+
+The footer's **Publications** column links **Kisspeptin calcium events (PDF)** to
+`/jne-2026-kisspeptin-calcium.pdf`, and a `.cite` block of fine print above the colophon carries
+the full citation and the license. This is the first third-party-published document the site
+serves; `cv.pdf` and `resume.pdf` are Tony's own documents, and the rules are not the same.
+What that link asserts, and what will make it wrong:
+
+- **It is the publisher's version of record, byte-for-byte and unmodified.** 15 pages, PDF 1.7,
+  595.276 × 782.362 pt, no JavaScript, not encrypted, MD5
+  `860e7a636cdabaed93fce51ad1f82098`, 5,642,113 bytes. Produced by Wiley's own
+  typesetting chain (`Arbortext Advanced Print Publisher` / `Acrobat Distiller 20.0`), not by
+  anything in this repository. **There is no generator for it and there must not be a
+  hand-edit** — "unmodified" is a term of the license, not a preference.
+- **Hosting it is legal because the article is CC BY 4.0, and only because of that.** The
+  article's own first page carries the notice: "This is an open access article under the terms
+  of the Creative Commons Attribution License". Crossref records the version of record under
+  `http://creativecommons.org/licenses/by/4.0/`, effective 2026-10-27. Copyright stays with the
+  authors: © 2026 The Author(s), published by John Wiley & Sons Ltd on behalf of British
+  Society for Neuroendocrinology. **Tony being first author is not the permission** — Wiley
+  publishes it, and CC BY is what lets anyone redistribute it, Tony included.
+- **CC BY 4.0 requires attribution and a statement of the license, so the `.cite` block is not
+  decoration.** Remove or truncate it and the site is redistributing the paper outside its
+  license terms. It names all five authors, the journal, volume, issue, article number and
+  year, the DOI, the PMC record, the copyright line, and links
+  `https://creativecommons.org/licenses/by/4.0/` by name. **Do not trim it for layout.**
+- **The citation is**: R. Anthony DeFazio, Christian R. Burgess, Laura L. Burger, Amanda G.
+  Gibson and Suzanne M. Moenter, "Arcuate kisspeptin neurons display two types of calcium
+  events: Regulation by sex, gonads, and senktide," *Journal of Neuroendocrinology* 38, no. 11
+  (2026): e70298, doi:10.1111/jne.70298. PMID 42935294, PMC13711095. Funded by the Eunice
+  Kennedy Shriver National Institute of Child Health and Human Development. Checked against the
+  PDF's own first page, not against a metadata record.
+- **The URL is load-bearing outside this repository and must not move.** A resume prepared in
+  td-resume cites this address rather than the PMC copy, which is why the file is named for the
+  journal, year and subject rather than for anything that could be renumbered. If it ever has to
+  move, the old path needs a redirect, not a deletion.
+- **It is 5.4 MB, about twelve times the rest of the site put together.** It costs nothing until
+  clicked — a PDF fetched on click is a navigation, not a subresource, so the no-network-requests
+  claim in §1 still holds — but it is now by far the largest thing in `site/`.
+- **It is not in `sitemap.xml`**, the same decision as `/cv.pdf` (`NEXT_SESSION.md` §8).
 
 **If any of the surviving claims change, the page is stale.** Nothing checks this automatically.
 

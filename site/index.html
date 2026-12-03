@@ -459,12 +459,15 @@ footer h3 {
 footer ul { list-style: none; margin: 0; padding: 0; }
 footer li { margin: 0 0 .38rem; font-size: .95rem; }
 footer li:last-child { margin-bottom: 0; }
-.colophon {
+.colophon, .cite {
   margin-top: clamp(2rem, 4vw, 3rem); padding-top: 1.1rem;
   border-top: 1px solid var(--rule-soft);
   font-family: var(--f-mono); font-size: .72rem; line-height: 1.7;
   color: var(--ink-faint); max-width: 74ch;
 }
+/* The citation and the colophon are one stack of fine print, so the second of
+   them does not repeat the rule above it. */
+.cite + .colophon { margin-top: 1.1rem; padding-top: 0; border-top: 0; }
 
 /* ---------- contact ---------- */
 .contact-sec { border-top: 1px solid var(--rule); padding-block: clamp(2.5rem, 6vw, 4rem); }
@@ -1279,6 +1282,7 @@ ul.list .dm { grid-column: 3; font-family: var(--f-mono); font-size: .74rem; col
     <div>
       <h3>Publications</h3>
       <ul>
+        <li><a href="/jne-2026-kisspeptin-calcium.pdf">Kisspeptin calcium events (PDF)</a></li>
         <li><a href="https://orcid.org/0000-0001-7302-7528" target="_blank" rel="noopener">ORCID</a></li>
         <li><a href="https://www.ncbi.nlm.nih.gov/myncbi/richard.defazio.1/bibliography/public/" target="_blank" rel="noopener">Bibliography</a></li>
       </ul>
@@ -1291,6 +1295,20 @@ ul.list .dm { grid-column: 3; font-family: var(--f-mono); font-size: .74rem; col
     </div>
   </div>
 
+  <p class="cite">
+    The paper served at <a href="/jne-2026-kisspeptin-calcium.pdf">/jne-2026-kisspeptin-calcium.pdf</a>
+    is the published version of record, redistributed unmodified:
+    R. Anthony DeFazio, Christian R. Burgess, Laura L. Burger, Amanda G. Gibson and
+    Suzanne M. Moenter, &ldquo;Arcuate kisspeptin neurons display two types of calcium events:
+    Regulation by sex, gonads, and senktide,&rdquo; <em>Journal of Neuroendocrinology</em>
+    38, no. 11 (2026): e70298,
+    <a href="https://doi.org/10.1111/jne.70298" target="_blank" rel="noopener">doi:10.1111/jne.70298</a>
+    (also at <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13711095/" target="_blank" rel="noopener">PMC13711095</a>).
+    &copy; 2026 The Author(s). <em>Journal of Neuroendocrinology</em> published by John Wiley
+    &amp; Sons Ltd on behalf of British Society for Neuroendocrinology. Licensed
+    <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>,
+    which is what permits it to be hosted here.
+  </p>
   <p class="colophon">
     &copy; 2026 Richard Anthony DeFazio &middot; each project under its own license, linked above.
     This page loads no fonts, runs no JavaScript, sets no cookies, and carries no analytics. It
@@ -1298,8 +1316,8 @@ ul.list .dm { grid-column: 3; font-family: var(--f-mono); font-size: .74rem; col
   </p>
   <p class="meta">
     <span><span class="lbl">Born</span> <time class="val" datetime="2026-08-25">2026-08-25</time></span>
-    <span><span class="lbl">Version</span> <span class="val">1.16.0</span></span>
-    <span><span class="lbl">Version date</span> <time class="val" datetime="2026-11-18">2026-11-18</time></span>
+    <span><span class="lbl">Version</span> <span class="val">1.17.0</span></span>
+    <span><span class="lbl">Version date</span> <time class="val" datetime="2026-12-03">2026-12-03</time></span>
   </p>
 </footer>
 
