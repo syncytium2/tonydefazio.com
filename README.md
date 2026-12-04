@@ -793,14 +793,23 @@ is weaker and that difference is the point of this entry.** What those two links
   repository's word for it.
 - **Tony being an author is not the permission**, exactly as for the calcium paper. The license
   is.
-- **NonCommercial is a condition the calcium paper does not carry, and whether this site
-  satisfies it is Tony's judgment, not this repository's.** The site has no advertising and
-  sells nothing, which is the ordinary reading of non-commercial for a personal academic page.
-  It also serves a CV and a resume and exists in part to attract paid employment, and Creative
-  Commons defines NonCommercial as not primarily directed toward commercial advantage or
-  monetary compensation. **This was put to Tony when the change was prepared; nothing here
-  records an answer.** If the answer is no, the fix is to stop serving these two files and link
-  PMC instead — not to reword the citation.
+- **NonCommercial is a condition the calcium paper does not carry, and Tony has ruled that this
+  site satisfies it.** Asked on **2026-12-04** whether he considers tonydefazio.com
+  non-commercial, so that the two papers can be served under CC BY-NC-SA, he answered
+  **"Yes, non-commercial"** — relayed through the td-resume session that put the question to
+  him. **That is a judgment, not a measurement.** NonCommercial turns on the purpose of the
+  site; the author of these papers is also its owner, so his reading of that purpose is the
+  right evidence, but it is a reading. Creative Commons defines NonCommercial as not primarily
+  directed toward commercial advantage or monetary compensation, and the argument on the other
+  side is real: this site serves a CV and a resume and exists in part to attract paid
+  employment, and these two papers were added while a job application was citing them.
+- **The ruling is conditional, and this is where a future session will look for the condition.**
+  It rests on the site having no advertising, selling nothing, taking no payment and running no
+  analytics, all of which is true today. **If any of that changes, these two copies have to come
+  down** — the fix is to stop serving them and link PMC instead, never to reword the citation.
+  Nothing checks this automatically. The ruling settles whether NonCommercial is satisfied; it
+  settles nothing about *which* license governs, and the Crossref-versus-policy-page
+  disagreement above stands unchanged.
 - **ShareAlike imposes nothing on the rest of the site**, because redistribution is verbatim and
   nothing here is a derivative work. What it does impose: **no additional restrictions on the
   copies** — no DRM, no extra terms, no paywall, no login — and the license must be named and
@@ -836,7 +845,8 @@ is weaker and that difference is the point of this entry.** What those two links
 - **Prepared, not deployed.** 1.18.0 is in `package.json` and this entry describes the repository,
   not the live site. `DEPLOYED.md` has no 1.18.0 section, because nothing has been uploaded and
   there is no version ID to record. Until a deploy lands, the live site is 1.17.0 and these two
-  URLs 404.
+  URLs 404. **Nothing outside this repository may print either URL until a cold fetch answers
+  200 with `application/pdf`** — td-resume is holding its links on exactly that condition.
 
 **If any of the surviving claims change, the page is stale.** Nothing checks this automatically.
 
