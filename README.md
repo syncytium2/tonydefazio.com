@@ -832,11 +832,14 @@ is weaker and that difference is the point of this entry.** What those two links
   that is wrong.
 - **The 2019 issue number is 48, not 47.** PubMed's summary record gives no issue; the PDF's
   first line (`39(48):9532–9545`) and Crossref both say 48.
-- **The 2014 paper prints Tony's U-M correspondence address** — the one `NEXT_SESSION.md` §3a
-  is an open question to him about — in its text and in a link annotation. It is already public
-  in this paper and sixty-odd others, but these two files enlarge the same surface. **Redacting
-  it is not an option** — the license requires the copies be unmodified. The 2019 paper prints
-  the senior author's address, a third party's, under the same constraint.
+- **The 2014 paper prints Tony's U-M correspondence address** in its text and in a link
+  annotation. **Redacting it is not an option** — the license requires the copies be
+  unmodified. The 2019 paper prints the senior author's address, a third party's, under the same
+  constraint. **Tony ruled on 2026-12-04: publish both.** Asked whether merging should publish
+  his U-M address on this domain, given that the license forbids editing the PDF and that the
+  senior author's address is in the 2019 paper, he chose "Yes, publish both": the addresses are
+  already public at the publisher and at PMC. **That ruling also closes `NEXT_SESSION.md` §3a**:
+  `defazio@umich.edu` stays in the CV header too.
 - **Both URLs are load-bearing outside this repository and must not move.** A cover letter and
   resume prepared in td-resume cite these addresses rather than the PMC copies, which is why the
   files are named for the journal, year and subject. If either has to move, the old path needs a
