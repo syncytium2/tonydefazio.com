@@ -465,8 +465,9 @@ footer li:last-child { margin-bottom: 0; }
   font-family: var(--f-mono); font-size: .72rem; line-height: 1.7;
   color: var(--ink-faint); max-width: 74ch;
 }
-/* The citation and the colophon are one stack of fine print, so the second of
-   them does not repeat the rule above it. */
+/* The citations and the colophon are one stack of fine print, so nothing after
+   the first of them repeats the rule above it. */
+.cite + .cite,
 .cite + .colophon { margin-top: 1.1rem; padding-top: 0; border-top: 0; }
 
 /* ---------- contact ---------- */
@@ -1283,6 +1284,8 @@ ul.list .dm { grid-column: 3; font-family: var(--f-mono); font-size: .74rem; col
       <h3>Publications</h3>
       <ul>
         <li><a href="/jne-2026-kisspeptin-calcium.pdf">Kisspeptin calcium events (PDF)</a></li>
+        <li><a href="/jneurosci-2019-kisspeptin-dynamic-clamp.pdf">Kisspeptin dynamic clamp (PDF)</a></li>
+        <li><a href="/jneurosci-2014-kisspeptin-gaba.pdf">Kisspeptin GABA transmission (PDF)</a></li>
         <li><a href="https://orcid.org/0000-0001-7302-7528" target="_blank" rel="noopener">ORCID</a></li>
         <li><a href="https://www.ncbi.nlm.nih.gov/myncbi/richard.defazio.1/bibliography/public/" target="_blank" rel="noopener">Bibliography</a></li>
       </ul>
@@ -1309,6 +1312,34 @@ ul.list .dm { grid-column: 3; font-family: var(--f-mono); font-size: .74rem; col
     <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>,
     which is what permits it to be hosted here.
   </p>
+  <p class="cite">
+    Two more papers are served, at
+    <a href="/jneurosci-2019-kisspeptin-dynamic-clamp.pdf">/jneurosci-2019-kisspeptin-dynamic-clamp.pdf</a>
+    and <a href="/jneurosci-2014-kisspeptin-gaba.pdf">/jneurosci-2014-kisspeptin-gaba.pdf</a>, both
+    published versions of record, redistributed unmodified:
+    R. Anthony DeFazio, Marco A. Navarro, Caroline E. Adams, Lorin S. Milescu and
+    Suzanne M. Moenter, &ldquo;Estradiol Enhances the Depolarizing Response to GABA and AMPA
+    Synaptic Conductances in Arcuate Kisspeptin Neurons by Diminishing Voltage-Gated Potassium
+    Currents,&rdquo; <em>The Journal of Neuroscience</em> 39, no. 48 (27 November 2019):
+    9532&ndash;9545,
+    <a href="https://doi.org/10.1523/JNEUROSCI.0378-19.2019" target="_blank" rel="noopener">doi:10.1523/JNEUROSCI.0378-19.2019</a>
+    (also at <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6880461/" target="_blank" rel="noopener">PMC6880461</a>);
+    and Richard A. DeFazio, Carol F. Elias and Suzanne M. Moenter, &ldquo;GABAergic Transmission
+    to Kisspeptin Neurons Is Differentially Regulated by Time of Day and Estradiol in Female
+    Mice,&rdquo; <em>The Journal of Neuroscience</em> 34, no. 49 (3 December 2014):
+    16296&ndash;16308,
+    <a href="https://doi.org/10.1523/JNEUROSCI.3057-14.2014" target="_blank" rel="noopener">doi:10.1523/JNEUROSCI.3057-14.2014</a>
+    (also at <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4252544/" target="_blank" rel="noopener">PMC4252544</a>).
+    &copy; 2019 the authors and &copy; 2014 the authors; <em>The Journal of Neuroscience</em> is
+    published by the Society for Neuroscience. Neither paper prints a license notice on its own
+    first page. Crossref records both versions of record under
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>,
+    which is what permits them to be hosted here; the journal&rsquo;s own
+    <a href="https://www.jneurosci.org/content/rights-permissions" target="_blank" rel="noopener">rights and permissions page</a>
+    states different terms &mdash; CC BY-NC-SA 3.0 for material published 2010&ndash;2014 and
+    CC BY 4.0 six months after publication for 2015&ndash;2025. The two disagree, and the
+    stricter reading is the one named here.
+  </p>
   <p class="colophon">
     &copy; 2026 Richard Anthony DeFazio &middot; each project under its own license, linked above.
     This page loads no fonts, runs no JavaScript, sets no cookies, and carries no analytics. It
@@ -1316,8 +1347,8 @@ ul.list .dm { grid-column: 3; font-family: var(--f-mono); font-size: .74rem; col
   </p>
   <p class="meta">
     <span><span class="lbl">Born</span> <time class="val" datetime="2026-08-25">2026-08-25</time></span>
-    <span><span class="lbl">Version</span> <span class="val">1.17.0</span></span>
-    <span><span class="lbl">Version date</span> <time class="val" datetime="2026-12-03">2026-12-03</time></span>
+    <span><span class="lbl">Version</span> <span class="val">1.18.0</span></span>
+    <span><span class="lbl">Version date</span> <time class="val" datetime="2026-12-04">2026-12-04</time></span>
   </p>
 </footer>
 

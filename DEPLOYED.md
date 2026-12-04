@@ -3,9 +3,9 @@
 | | |
 |---|---|
 | **Worker** | `tonydefazio-com` |
-| **Version ID** | `b38f5dde-4c44-4912-82f2-68e15aace5b6` |
-| **Deployed** | 2026-12-03 |
-| **Site version** | 1.17.0 |
+| **Version ID** | `8e355490-673d-4623-93b0-ba330578d127` |
+| **Deployed** | 2026-12-04 |
+| **Site version** | 1.18.0 |
 | **Commit** | see `git log` for the commit this file lands in |
 | **Account** | tony.defazio@gmail.com (`9915fb1a39095fa035bccfd49c9434d7`) |
 
@@ -595,6 +595,36 @@ Verified after, by `curl` with a cache-busting query: all six files byte-identic
 `www` byte-identical to `site/index.html`; nine `class="card"`; the `atp` label present; one
 `<script`, the JSON-LD block; masthead 1.11.2; 0 matches for `beacon.min.js`. The figure drift
 check run against the served page: the three known rows only.
+
+## 1.18.0 — 2026-12-04 — the 2014 and 2019 Journal of Neuroscience papers, under CC BY-NC-SA 4.0
+
+Version ID `8e355490-673d-4623-93b0-ba330578d127`, deployed from the
+`jneurosci-2014-2019-pdfs-f2a47e` worktree through `tools/predeploy.py` (1.18.0 against a live
+1.17.0). Three assets uploaded: `/index.html`, `/jneurosci-2014-kisspeptin-gaba.pdf` and
+`/jneurosci-2019-kisspeptin-dynamic-clamp.pdf`. Both papers are the publisher's version of record,
+unmodified, served for a td-resume cover letter and resume that cite these addresses.
+
+**Two rulings from Tony on 2026-12-04 make this lawful and deliberate**, both recorded in README §3:
+the site counts as non-commercial ("Yes, non-commercial"), and the U-M address printed in the 2014
+paper and the senior author's address in the 2019 paper may be published ("Yes, publish both"),
+which also closes `NEXT_SESSION.md` §3a. The license rests on Crossref's CC BY-NC-SA 4.0, the
+stricter of two sources; the journal's rights page differs, and README §3 says how.
+
+**Right after `wrangler deploy` the apex still served 1.17.0 and 404'd both papers while `www`
+already had one.** It converged within about 30 seconds. A 404 on a new asset in the first minute
+is propagation, not a failed upload.
+
+### Verified at the edge, 2026-12-04
+
+- `/jneurosci-2014-kisspeptin-gaba.pdf` 200, `application/pdf`, **byte-identical to `site/`** —
+  MD5 `b08245a7fbc4e1cf42ba105afec2f84a`, 2,414,089 bytes, `%PDF`, 13 pages, page-one title read
+  back off the live URL
+- `/jneurosci-2019-kisspeptin-dynamic-clamp.pdf` 200, `application/pdf`, byte-identical — MD5
+  `42b1c3eebccbb06b7f47ec4685f6aed1`, 2,315,459 bytes, `%PDF`, 14 pages, page-one title read back
+- `/jne-2026-kisspeptin-calcium.pdf`, `/cv.pdf` and `/resume.pdf` still 200 and byte-identical
+- The same five files and the page on `www`, all byte-identical
+- `/` byte-identical to `site/index.html` (with `curl -sL`); masthead 1.18.0; 0 matches for
+  `beacon.min.js`; each new PDF path appears three times in the page
 
 ## 1.17.0 — 2026-12-03 — the Journal of Neuroendocrinology paper, under CC BY 4.0
 
