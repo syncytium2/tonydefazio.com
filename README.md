@@ -845,11 +845,9 @@ is weaker and that difference is the point of this entry.** What those two links
   files are named for the journal, year and subject. If either has to move, the old path needs a
   redirect, not a deletion.
 - **Neither is in `sitemap.xml`**, the same decision as `/cv.pdf` and the calcium paper.
-- **Prepared, not deployed.** 1.18.0 is in `package.json` and this entry describes the repository,
-  not the live site. `DEPLOYED.md` has no 1.18.0 section, because nothing has been uploaded and
-  there is no version ID to record. Until a deploy lands, the live site is 1.17.0 and these two
-  URLs 404. **Nothing outside this repository may print either URL until a cold fetch answers
-  200 with `application/pdf`** — td-resume is holding its links on exactly that condition.
+- **Deployed 2026-12-04 as 1.18.0**, version ID `8e355490-673d-4623-93b0-ba330578d127`. Both
+  URLs answered 200 with `application/pdf`, byte-identical to `site/`, on the apex and `www`.
+  See `DEPLOYED.md` 1.18.0.
 
 **If any of the surviving claims change, the page is stale.** Nothing checks this automatically.
 
