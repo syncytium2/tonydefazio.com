@@ -50,12 +50,12 @@ rel="noopener"`), at Tony's request, so tonydefazio.com stays open behind it. Sa
 ## 1. What is here
 
 Everything in [`site/`](site/) is committed as-is — `index.html`, `thanks.html`, `robots.txt`,
-`sitemap.xml`, `cv.pdf`, `resume.pdf` and `jne-2026-kisspeptin-calcium.pdf`. **There is no build step**, so
+`sitemap.xml`, `cv.pdf`, `resume.pdf` and three published papers. **There is no build step**, so
 `wrangler deploy` uploads exactly what is in the repository and no generated artifact can
 drift from source.
 
 ```
-site/index.html     the page — self-contained, ~24 KB
+site/index.html     the page — self-contained, ~176 KB
 site/thanks.html    where the contact form lands after a send (noindex)
 site/robots.txt     allow-all + sitemap pointer
 site/sitemap.xml    one URL
@@ -64,7 +64,17 @@ site/resume.pdf     the technical resume (§3), built in td-resume and copied in
 site/jne-2026-kisspeptin-calcium.pdf
                     the 2026 Journal of Neuroendocrinology paper (§3), the
                     publisher's version of record under CC BY 4.0, 5.4 MB
+site/jneurosci-2019-kisspeptin-dynamic-clamp.pdf
+                    the 2019 Journal of Neuroscience paper (§3), the publisher's
+                    version of record, CC BY-NC-SA 4.0 per Crossref, 2.2 MB
+site/jneurosci-2014-kisspeptin-gaba.pdf
+                    the 2014 Journal of Neuroscience paper (§3), the publisher's
+                    version of record, CC BY-NC-SA 4.0 per Crossref, 2.3 MB
 ```
+
+**The three papers are 9.9 MB of the 10.6 MB in `site/`** — fourteen times everything else put
+together. None of it loads with the page; a PDF fetched on click is a navigation, not a
+subresource.
 
 `tools/make_public_cv.py` builds `site/cv.pdf` from the private CV. It is **not** a build step
 for the site: `site/` is still uploaded exactly as committed, and the script is run by hand when
@@ -227,14 +237,19 @@ GitHub to its own site and the number moved underneath the prose. Compute it ins
 python3 -c "import re,io;h=re.findall(r'href=\"(https?://[^\"]+)\"',io.open('site/index.html').read());print(len(set(h)))"
 ```
 
-**That command is `https?://` only, so it does not see the three served PDFs.** `/cv.pdf`,
-`/resume.pdf` and `/jne-2026-kisspeptin-calcium.pdf` are same-origin and relative, which is why
-adding them left the outbound count untouched — but they are still links that can 404, and the
-only links on the page whose targets are files in this repo rather than another site. Check them
-by hand; each should be `200` with `content-type: application/pdf`:
+**That command is `https?://` only, so it does not see the five served PDFs.** `/cv.pdf`,
+`/resume.pdf` and the three papers are same-origin and relative, which is why adding *the links
+themselves* left the outbound count untouched — but they are still links that can 404, and the
+only links on the page whose targets are files in this repo rather than another site. **What did
+move the count is the fine print each paper needs**: the `.cite` blocks carry DOI, PMC, Creative
+Commons and publisher-policy links, and the two papers added in 1.18.0 took the count from 34 to
+40. A citation is six outbound URLs, not nought.
+
+Check the files by hand; each should be `200` with `content-type: application/pdf`:
 
 ```bash
-for f in cv.pdf resume.pdf jne-2026-kisspeptin-calcium.pdf; do
+for f in cv.pdf resume.pdf jne-2026-kisspeptin-calcium.pdf \
+         jneurosci-2019-kisspeptin-dynamic-clamp.pdf jneurosci-2014-kisspeptin-gaba.pdf; do
   curl -sI "https://tonydefazio.com/$f" | sed -n "1p;/[Cc]ontent-[Tt]ype/p" | tr '\n' ' '; echo "<- $f"
 done
 ```
@@ -243,8 +258,21 @@ done
 truncated file, which no header shows:
 
 ```bash
-for f in cv.pdf resume.pdf jne-2026-kisspeptin-calcium.pdf; do
+for f in cv.pdf resume.pdf jne-2026-kisspeptin-calcium.pdf \
+         jneurosci-2019-kisspeptin-dynamic-clamp.pdf jneurosci-2014-kisspeptin-gaba.pdf; do
   curl -s "https://tonydefazio.com/$f" | cmp -s - "site/$f" && echo "SAME $f" || echo "DIFFERS $f"
+done
+```
+
+**The papers also have page counts worth checking**, because `file(1)` gets one of them wrong —
+it reports the 2014 paper as 7 pages. Use `pdfinfo`, which says 13, as the article's own page
+range (16296–16308) confirms:
+
+```bash
+for f in jne-2026-kisspeptin-calcium:15 jneurosci-2019-kisspeptin-dynamic-clamp:14 \
+         jneurosci-2014-kisspeptin-gaba:13; do
+  n=$(pdfinfo "site/${f%%:*}.pdf" | awk '/^Pages:/{print $2}')
+  [ "$n" = "${f##*:}" ] && echo "OK ${f%%:*} $n pages" || echo "WRONG ${f%%:*} $n != ${f##*:}"
 done
 ```
 
@@ -709,10 +737,106 @@ What that link asserts, and what will make it wrong:
   td-resume cites this address rather than the PMC copy, which is why the file is named for the
   journal, year and subject rather than for anything that could be renumbered. If it ever has to
   move, the old path needs a redirect, not a deletion.
-- **It is 5.4 MB, about twelve times the rest of the site put together.** It costs nothing until
-  clicked — a PDF fetched on click is a navigation, not a subresource, so the no-network-requests
-  claim in §1 still holds — but it is now by far the largest thing in `site/`.
+- **It is 5.4 MB, and still the largest single thing in `site/`** — though no longer twelve
+  times the rest of the site, which is what this bullet said until 1.18.0 added two more papers.
+  §1 gives the arithmetic now rather than a multiple. It costs nothing until clicked — a PDF
+  fetched on click is a navigation, not a subresource, so the no-network-requests claim in §1
+  still holds.
 - **It is not in `sitemap.xml`**, the same decision as `/cv.pdf` (`NEXT_SESSION.md` §8).
+
+### The two Journal of Neuroscience papers, prepared 1.18.0 (2026-12-04)
+
+The footer's **Publications** column also links **Kisspeptin dynamic clamp (PDF)** to
+`/jneurosci-2019-kisspeptin-dynamic-clamp.pdf` and **Kisspeptin GABA transmission (PDF)** to
+`/jneurosci-2014-kisspeptin-gaba.pdf`, and a second `.cite` block above the colophon carries both
+citations and their license. They follow the calcium paper's pattern, **but the license evidence
+is weaker and that difference is the point of this entry.** What those two links assert:
+
+- **Both are the publisher's versions of record, byte-for-byte and unmodified.** Downloaded from
+  `jneurosci.org`, both PDF 1.4, 585 × 783 pt, not encrypted, `Creator: XPP` — the Society for
+  Neuroscience's own typesetting chain, not anything in this repository.
+  - `jneurosci-2014-kisspeptin-gaba.pdf` — **13 pages**, MD5
+    `b08245a7fbc4e1cf42ba105afec2f84a`, 2,414,089 bytes.
+  - `jneurosci-2019-kisspeptin-dynamic-clamp.pdf` — **14 pages**, MD5
+    `42b1c3eebccbb06b7f47ec4685f6aed1`, 2,315,459 bytes.
+  **There is no generator for either and there must not be a hand-edit** — "unmodified" is a
+  term of the license, not a preference.
+- **`file(1)` reports the 2014 paper as 7 pages and is wrong.** `pdfinfo` says 13, and the
+  article's own page range 16296–16308 says 13. Check page counts with `pdfinfo` (§2).
+- **Both carry JavaScript, which the calcium paper does not.** `pdfinfo` reports
+  `JavaScript: yes` for both; `pdfinfo -js` shows what it is — a handful of
+  `app.launchURL(...)` calls on link annotations, so that clicking an ORCID, a lab URL or a
+  `mailto:` in a reader opens it. Nothing is fetched when the PDF is served, and the page itself
+  still runs no JavaScript. **Recorded because §1's claim is about the page, not about the
+  documents it serves, and the distinction had not been written down.**
+- **Hosting them rests on Crossref's license record, not on the papers themselves.** Neither
+  prints a Creative Commons notice anywhere in its 13 or 14 pages — grep the extracted text and
+  there is no match for "creative commons", "license" or "open access". Each prints only a
+  copyright line: "Copyright © 2014 the authors 0270-6474/14/3416296-13$15.00/0" and
+  "Copyright © 2019 the authors". **So the page-one evidence that made the calcium paper
+  straightforward does not exist here.** Crossref records, for both DOIs, a license on the
+  version of record (`content-version: vor`) at
+  `https://creativecommons.org/licenses/by-nc-sa/4.0/` — effective 2015-06-03 after a 182-day
+  delay for the 2014 paper, and 2020-05-27 after a 222-day delay for the 2019 one. Both
+  effective dates are years past. Re-queried 2026-12-04 at
+  `https://api.crossref.org/works/<doi>`.
+- **The journal's own rights page says something different, and this repository names the
+  stricter reading rather than the convenient one.**
+  `https://www.jneurosci.org/content/rights-permissions`, updated December 2025, states that
+  material published 2010–2014 is licensed CC BY-NC-SA **3.0 Unported**, and that articles
+  published 2015–2025 sit under an SfN exclusive license for six months and are then available
+  under **CC BY 4.0**. So for the 2014 paper the two sources disagree on the license *version*,
+  and for the 2019 paper they disagree on whether NonCommercial and ShareAlike apply **at all**.
+  **CC BY-NC-SA 4.0 is used for both**: it is what the publisher machine-asserts for the version
+  of record, and it is the more restrictive of the two candidates in every respect. Both sources
+  are named in the `.cite` block so a reader can see the disagreement rather than take this
+  repository's word for it.
+- **Tony being an author is not the permission**, exactly as for the calcium paper. The license
+  is.
+- **NonCommercial is a condition the calcium paper does not carry, and whether this site
+  satisfies it is Tony's judgment, not this repository's.** The site has no advertising and
+  sells nothing, which is the ordinary reading of non-commercial for a personal academic page.
+  It also serves a CV and a resume and exists in part to attract paid employment, and Creative
+  Commons defines NonCommercial as not primarily directed toward commercial advantage or
+  monetary compensation. **This was put to Tony when the change was prepared; nothing here
+  records an answer.** If the answer is no, the fix is to stop serving these two files and link
+  PMC instead — not to reword the citation.
+- **ShareAlike imposes nothing on the rest of the site**, because redistribution is verbatim and
+  nothing here is a derivative work. What it does impose: **no additional restrictions on the
+  copies** — no DRM, no extra terms, no paywall, no login — and the license must be named and
+  linked, which the `.cite` block does.
+- **The citations are** (both read off each PDF's own first page, not off a metadata record):
+  - Richard A. DeFazio, Carol F. Elias and Suzanne M. Moenter, "GABAergic Transmission to
+    Kisspeptin Neurons Is Differentially Regulated by Time of Day and Estradiol in Female Mice,"
+    *The Journal of Neuroscience* 34, no. 49 (3 December 2014): 16296–16308,
+    doi:10.1523/JNEUROSCI.3057-14.2014. PMID 25471569, PMC4252544.
+  - R. Anthony DeFazio, Marco A. Navarro, Caroline E. Adams, Lorin S. Milescu and Suzanne M.
+    Moenter, "Estradiol Enhances the Depolarizing Response to GABA and AMPA Synaptic
+    Conductances in Arcuate Kisspeptin Neurons by Diminishing Voltage-Gated Potassium Currents,"
+    *The Journal of Neuroscience* 39, no. 48 (27 November 2019): 9532–9545,
+    doi:10.1523/JNEUROSCI.0378-19.2019. PMID 31628184, PMC6880461.
+- **The bylines differ between the two papers and are not normalized.** The 2014 paper prints
+  "Richard A. DeFazio"; the 2019 paper prints "R. Anthony DeFazio", and its third author as
+  "Caroline E. Adams". Attribution under the license is to the authors **as the work names
+  them**, so the inconsistency is reproduced on purpose. PubMed's abbreviated author list is not
+  a source for this; it gave "Charlotte E. Adams" to the session that prepared the change, and
+  that is wrong.
+- **The 2019 issue number is 48, not 47.** PubMed's summary record gives no issue; the PDF's
+  first line (`39(48):9532–9545`) and Crossref both say 48.
+- **The 2014 paper prints Tony's U-M correspondence address** — the one `NEXT_SESSION.md` §3a
+  is an open question to him about — in its text and in a link annotation. It is already public
+  in this paper and sixty-odd others, but these two files enlarge the same surface. **Redacting
+  it is not an option** — the license requires the copies be unmodified. The 2019 paper prints
+  the senior author's address, a third party's, under the same constraint.
+- **Both URLs are load-bearing outside this repository and must not move.** A cover letter and
+  resume prepared in td-resume cite these addresses rather than the PMC copies, which is why the
+  files are named for the journal, year and subject. If either has to move, the old path needs a
+  redirect, not a deletion.
+- **Neither is in `sitemap.xml`**, the same decision as `/cv.pdf` and the calcium paper.
+- **Prepared, not deployed.** 1.18.0 is in `package.json` and this entry describes the repository,
+  not the live site. `DEPLOYED.md` has no 1.18.0 section, because nothing has been uploaded and
+  there is no version ID to record. Until a deploy lands, the live site is 1.17.0 and these two
+  URLs 404.
 
 **If any of the surviving claims change, the page is stale.** Nothing checks this automatically.
 

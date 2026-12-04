@@ -3,10 +3,13 @@
   // bugarach use: no server script, Cloudflare serves ./site directly.
   //
   // There is no build step. ./site is committed as-is -- index.html, thanks.html,
-  // robots.txt, sitemap.xml, cv.pdf, resume.pdf and
-  // jne-2026-kisspeptin-calcium.pdf -- so `wrangler deploy` uploads exactly what
-  // is in the repository and there is no generated artifact that can drift from
-  // source.
+  // robots.txt, sitemap.xml, cv.pdf, resume.pdf and three published papers
+  // (jne-2026-kisspeptin-calcium.pdf, jneurosci-2019-kisspeptin-dynamic-clamp.pdf
+  // and jneurosci-2014-kisspeptin-gaba.pdf) -- so `wrangler deploy` uploads
+  // exactly what is in the repository and there is no generated artifact that can
+  // drift from source. The three papers are versions of record redistributed
+  // under their own licenses; README section 3 records which, and the citations in
+  // the page footer are a license condition, not decoration.
   "name": "tonydefazio-com",
   "compatibility_date": "2026-07-01",
   "workers_dev": true,
