@@ -22,7 +22,9 @@ a short paraphrase of the card, or of the site's own meta description. hummerbat
 1.15.0, the day it went live (monogram in ruby `#A8325E`, for the ruby-throated hummingbird; its
 repository is private). repro-neuro-endo (`hpg.tonydefazio.com`, the reproductive neuroendocrine
 axis) joined in 1.16.0 with its own favicon, and RepTimer's icon was recopied that day: the site had
-replaced its red barbell with a blue weight plate, and the inline copy does not follow on its own.
+replaced its red barbell with a blue weight plate, and the inline copy does not follow on its own. cerebro
+(`cerebro.tonydefazio.com`, electrophysiology analysis in the browser) joined Tools in Icons and List in 1.19.0,
+the day it went live, with its own favicon and no card; its repository is private.
 In the same release Tony moved beta_max, hummerbat, repro-neuro-endo and homunculus into Education
 and Bloodhound into Review and AI, leaving Overlook and RepTimer under "More sites". Icons and List
 now open with one note that they list sites without cards, and that the page's shared claims are
