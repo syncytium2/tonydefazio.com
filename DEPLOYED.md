@@ -3,9 +3,9 @@
 | | |
 |---|---|
 | **Worker** | `tonydefazio-com` |
-| **Version ID** | `8e355490-673d-4623-93b0-ba330578d127` |
-| **Deployed** | 2026-12-04 |
-| **Site version** | 1.18.0 |
+| **Version ID** | `d66f39c2-6c98-45cb-9c4f-117dd5370a63` |
+| **Deployed** | 2026-12-06 |
+| **Site version** | 1.19.0 |
 | **Commit** | see `git log` for the commit this file lands in |
 | **Account** | tony.defazio@gmail.com (`9915fb1a39095fa035bccfd49c9434d7`) |
 
@@ -595,6 +595,23 @@ Verified after, by `curl` with a cache-busting query: all six files byte-identic
 `www` byte-identical to `site/index.html`; nine `class="card"`; the `atp` label present; one
 `<script`, the JSON-LD block; masthead 1.11.2; 0 matches for `beacon.min.js`. The figure drift
 check run against the served page: the three known rows only.
+
+## 1.19.0 — 2026-12-06 — cerebro joins Tools in Icons and List
+
+Version ID `d66f39c2-6c98-45cb-9c4f-117dd5370a63`, deployed from `main` through `tools/predeploy.py`
+(1.19.0 against a live 1.18.0). One asset uploaded: `/index.html`. Tony asked for it on the day
+cerebro went live ("use the estate method, icon on tonydefazio.com", then "deploy").
+
+cerebro (`cerebro.tonydefazio.com`, electrophysiology analysis in the browser) joins Tools in Icons
+and List, after no_peak, with its own favicon copied inline. It has no card. Its repository is
+private.
+
+Verified after, by `curl` with a cache-busting query: all nine files byte-identical to `site/`
+(`/` for the page, `/thanks` for `thanks.html`); `www` byte-identical; twelve `class="card`; one
+`<script`, the JSON-LD block; Version 1.19.0; 0 matches for `beacon.min.js`; 85 `target="_blank"
+rel="noopener"`; cerebro linked twice (icon and list); `cerebro.tonydefazio.com` answers 200. That
+last check was made through Cloudflare's resolver: the deploying computer's DNS cache still held
+the new name as missing.
 
 ## 1.18.0 — 2026-12-04 — the 2014 and 2019 Journal of Neuroscience papers, under CC BY-NC-SA 4.0
 
