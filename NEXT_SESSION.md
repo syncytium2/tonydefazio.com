@@ -2,17 +2,57 @@
 
 Handoff written **2026-09-09**, replacing one written 2026-09-02 that had gone stale at 1.5.1
 while the site moved to 1.7.0. Everything below was verified against the live site and the repo
-on that date, not recalled. Re-verify before trusting any of it — this file is exactly the kind
-of document §3 of the README warns about, and it has already been wrong once.
+on that date, not recalled. **§3a was re-verified on 2026-12-06 and §1 on 2026-12-07, and both
+say so; every other section still carries its September measurements and is three months old.**
+Re-verify before
+trusting any of it — this file is exactly the kind of document §3 of the README warns about, and
+it has already been wrong twice: once at 1.5.1, and once by sitting at 1.16.0 while the site went
+to 1.18.0 (§5, entries 6 and 7).
 
 ## 1. Status
 
-| | |
+**Every row below is a snapshot with a date on it, not a standing fact. The commands under it are
+the standing facts.** This table said 1.16.0 for three weeks (§5, entry 7), and then said 1.18.0
+while a pull request carrying that very correction sat open and 1.19.0 went live underneath it. A
+status table is the worst place in this repository to write a number down, so read it as history
+and run the commands.
+
+| | as measured 2026-12-07 |
 |---|---|
-| Live | https://tonydefazio.com — 1.16.0, deployed 2026-11-18. See DEPLOYED.md 1.16.0 |
-| Cloudflare version ID | `65e20346-0152-4118-aefb-390198501320` — matches `DEPLOYED.md` |
-| Served vs `site/` | all six files **byte-identical** (`index.html`, `robots.txt`, `sitemap.xml`, `thanks.html`, `cv.pdf`, `resume.pdf`), re-checked 2026-10-16 by `curl` — `/thanks.html` answers 307 to `/thanks`, so compare that |
-| Version agreement | `package.json`, masthead strip, `DEPLOYED.md` all say 1.16.0 |
+| Live | https://tonydefazio.com — **1.19.0**, deployed 2026-12-06; see `DEPLOYED.md` 1.19.0 |
+| Cloudflare version ID | `d66f39c2-6c98-45cb-9c4f-117dd5370a63` |
+| Served vs `site/` | every file in `site/` **byte-identical** to the edge, `index.html` included |
+| Version agreement | `package.json`, the live masthead and `DEPLOYED.md` all agreed |
+
+Read the live version and the repository's rather than trusting the first two rows:
+
+```bash
+curl -s "https://tonydefazio.com/?cb=$RANDOM$RANDOM" | grep -o '>Version</span> <span class="val">[^<]*' | grep -o '[0-9][0-9.]*'
+python3 -c "import json;print(json.load(open('package.json'))['version'])"
+grep -o '^## [0-9][0-9.]*' DEPLOYED.md | sed 's/^## //' | sort -V | tail -1
+```
+
+All three must agree once a deploy has landed. **`DEPLOYED.md` is not in version order** — 1.7.0
+is its first section and 1.5.0 its second — so the third command sorts the headings rather than
+taking the first, which is why it is a pipeline and not a `grep -m1`. Checked 2026-12-07: all
+three answer `1.19.0`.
+
+`site/` is not counted here on purpose — §5, entry 4. To check what is served against what is in
+the repository, ask the directory rather than a list someone wrote down:
+
+```bash
+for f in $(cd site && ls); do
+  case "$f" in *.html) continue;; esac   # /foo.html answers 307 to /foo; compare the target
+  a=$(curl -s "https://tonydefazio.com/$f?cb=$RANDOM$RANDOM" | md5 -q); b=$(md5 -q "site/$f")
+  [ "$a" = "$b" ] && echo "OK   $f" || echo "DIFF $f live=$a repo=$b"
+done
+curl -s "https://tonydefazio.com/?cb=$RANDOM$RANDOM" | md5 -q; md5 -q site/index.html
+```
+
+`/index.html` and `/thanks.html` each answer 307 to the extensionless path, so compare `/` and
+`/thanks` instead. The masthead `Version` / `Version date` are stamped by `tools/predeploy.py` at
+deploy and committed with it, so a clean tree matches the edge exactly — if `index.html` differs,
+something was deployed that was never committed, or committed and never deployed.
 
 **Pushed 2026-09-11.** The repo is **public**. Before that push, `tools/make_public_cv.py` turned
 out to hardcode all fifteen student names, and the README and two commit messages quoted some of
@@ -21,10 +61,31 @@ now live in `td-resume/cv/public_cv_redactions.json`, which is private (§3). **
 grep the outgoing range, diffs and messages, for those names:**
 
 ```bash
-git log -p origin/main..HEAD | grep -n -i -F -f <(python3 -c "import json; d=json.load(open('../td-resume/cv/public_cv_redactions.json')); print('\n'.join(n.split()[-1] for k in ('GRAD','UNDER','COMM') for n in d[k]))")
+main=$(git worktree list | head -1 | awk '{print $1}')
+red="$main/../td-resume/cv/public_cv_redactions.json"
+pat=$(mktemp)
+python3 -I -c "import json,sys; d=json.load(open(sys.argv[1])); print('\n'.join(n.split()[-1] for k in ('GRAD','UNDER','COMM') for n in d[k]))" "$red" > "$pat" || { echo "GATE BROKEN: cannot read $red"; exit 1; }
+[ -s "$pat" ] || { echo "GATE BROKEN: no surnames loaded"; exit 1; }
+printf 'control: %s\n' "$(head -1 "$pat")" | grep -q -i -F -f "$pat" || { echo "GATE BROKEN: positive control did not fire"; exit 1; }
+git log -p origin/main..HEAD | grep -n -i -F -f "$pat" && { echo "STOP: a redacted surname is in the outgoing range"; exit 1; }
+echo "gate clean"
 ```
 
-Expect no output. No surname from that list appears anywhere in this repository's text.
+It must print `gate clean` and nothing else. No surname from that list appears anywhere in this
+repository's text.
+
+**This replaced a one-liner that read `../td-resume/cv/...` directly, which is right from the main
+checkout and wrong from every worktree** — and all recent work happens in worktrees. When the path
+missed, `python3` wrote nothing, and `grep -F -f` with an empty pattern file matches *every* line
+on macOS, so the gate answered a clean range with the entire diff. It shouted rather than waved
+things through, so nothing escaped, but a check whose failure looks like a catastrophic hit is a
+check people learn to skip. It now resolves the path from `git worktree list`, fires a positive
+control before trusting itself, and exits non-zero on its own breakage as well as on a real hit.
+Verified from a worktree on 2026-12-06: 15 surnames loaded, control fires, range clean.
+
+**The gate cannot see inside the PDFs** — a binary diff shows as "Binary files differ", so a name
+in `cv.pdf` or a served paper would pass it. For a change that adds or rebuilds a PDF, also run
+`pdftotext` over it and grep that against the same list.
 
 ## 2. What this is
 
@@ -87,10 +148,14 @@ these against `site/cv.pdf` itself rather than against a handoff that paraphrase
   lectures and 1 student presentation; the resume says the same and adds the team-taught Human
   Physiology and Integrative Neuroscience. Check any lecture count against `site/cv.pdf` itself.
 
-## 3a. OPEN, AND AWAITING TONY: the U-M address is still on page one
+## 3a. SETTLED 2026-12-06: the U-M address stays on page one of the CV
 
-**The published CV carries both addresses.** Verified in the bytes served from the edge on
-2026-09-09, not in the local file:
+**Asked and answered. Tony's ruling: "Leave it in."** The published CV carries both addresses and
+is meant to. Do not remove `defazio@umich.edu` from the header, and do not reopen this as though
+it were an oversight — it was put to him with the argument for taking it out, and he declined it.
+
+What the live CV serves, re-checked at the edge on 2026-12-06 (md5
+`97593acfb3d6c5f66ca264abc38d4a13`, the same build the README records):
 
 ```
                     Tony DeFazio
@@ -99,19 +164,42 @@ these against `site/cv.pdf` itself rather than against a handoff that paraphrase
 Public copy: student names are withheld ... tony@tonydefazio.com   <- the line added beside it
 ```
 
-The name redaction is sound and independently confirmed — all fifteen absent, with a positive
-control that fires. **The address was not part of it.** The handoff from `tonydefazio-com-a0`
-described the change as "a header line giving `tony@tonydefazio.com` for the real one", which
-reads as a replacement; it is an addition.
+The September handoff from `tonydefazio-com-a0` described that change as "a header line giving
+`tony@tonydefazio.com` for the real one", which reads as a replacement. It is an addition. That
+description was wrong; the file was not.
 
-**This may be exactly right.** `defazio@umich.edu` is already public through the U-M directory
-and sixty-odd papers, so an argument that publishing it costs nothing is reasonable. But the
-concern put to Tony before publication was specifically *"a deliberate publication of an address
-to scrapers"*, and the file that shipped does that. **He has not been told the address stayed.**
-Ask him; do not quietly remove it either, since it may be deliberate.
+**What decided it was the papers, not the directory.** The standing argument — the address is
+already public through the U-M directory and sixty-odd papers — was never the strong one, because
+this domain is not those places, and that distinction is why the question stayed open from
+2026-09-09. What closed it is that since 1.18.0 the domain publishes the address itself:
+`/jneurosci-2014-kisspeptin-gaba.pdf` prints it in the correspondence line on page one, street
+address and all. **That copy cannot be taken out.** Unmodified is a term of CC BY-NC-SA, and
+byte-for-byte version of record is the entire reason the file is served. So stripping the CV
+header would take the domain from two copies to one, never to none, and the concern as it was
+originally put to Tony — *"a deliberate publication of an address to scrapers"* — is now true of
+the papers whatever the CV does.
 
-If it comes out, it is a `tools/make_public_cv.py` change plus a re-render, a version bump and a
-deploy — not a hand-edit of the PDF.
+The exposure, measured rather than assumed, on 2026-12-06:
+
+- The address appears in **no** HTML, XML or text file in `site/` — only inside two PDFs.
+- `sitemap.xml` lists one URL, the homepage. No PDF is advertised there.
+- `robots.txt` is `Allow: /`, and the footer links `/cv.pdf`, `/resume.pdf` and all three papers,
+  so a crawler that follows links and parses PDFs reaches every one of them. Any scraper able to
+  read the CV header is able to read the paper's correspondence line.
+
+**This is his judgment, not a measurement**, and the case against it is recorded here rather than
+dropped: the CV is the document he actively points people at, it is the one place on the domain
+where the address appears by choice instead of by license term, and "already public elsewhere" is
+the reasoning that erodes a decision like this one step at a time. He heard that and ruled anyway.
+
+**What would make this live again:** the two J Neurosci papers coming down. README §3 records the
+NonCommercial ruling as conditional — it rests on the site carrying no advertising, selling
+nothing, taking no payment and running no analytics. If that changes and the papers stop being
+served, the CV header is once more the only copy of the address on this domain, which is the
+situation this section was opened about. Nothing checks that automatically.
+
+If it ever does come out, it is a `tools/make_public_cv.py` change plus a re-render, a version
+bump and a deploy — not a hand-edit of the PDF.
 
 ## 4. Rules this page is built on. Do not quietly break them.
 
@@ -126,7 +214,7 @@ deploy — not a hand-edit of the PDF.
 - **The page is light only.** The figures are plates on paper; a second ground meant every figure
   had to work twice and half of them did not.
 
-## 5. The trap that has now bitten five times
+## 5. The trap this page keeps getting caught by
 
 **A claim goes stale and nothing says so. Grepping for the old number does not find the
 sentences that name no number, and re-reading the page does not find a copy that is not the
@@ -148,6 +236,28 @@ page.**
    draughtsman absent from the footer. All three were false against the live page, and all
    three were true of the build before `19c28a3`. Chat's fetch had returned a copy roughly five
    days old and gave no indication it was cached.
+6. **Two files in this repository asserted opposite answers to the same question, and neither
+   pointed at the other.** Between 2026-12-04 and 2026-12-06, README §3 recorded that §3a was
+   closed while §3a here still read `OPEN, AND AWAITING TONY`. The README sentence was written by
+   the session that merged the papers and reached §3a by inference — Tony had ruled on the papers,
+   so it read that across to the CV header, which he had not been asked about. **The count of
+   instances has been dropped from this heading** for the reason entry 4 gives: a number nobody
+   recomputes is what this page keeps getting caught by, and that includes a number counting the
+   times it has been caught. **A question is closed by the person who owns it, in words, on a
+   date, or it is not closed.** Do not read one ruling across to a neighboring question, and when
+   two places in this repository record the status of the same decision, make one of them point at
+   the other instead of restating it.
+7. **This file's own §1 sat at 1.16.0 while the site went to 1.17.0 and then 1.18.0**, and its
+   "all six files" named a `site/` that by then held nine. Found 2026-12-06, the same day as
+   entry 6. Two deploys had been recorded correctly in `DEPLOYED.md` and in README §3 and neither
+   session came back to the status table — the version number was in a document whose own
+   preamble told readers it was verified in September, which is not a warning anybody acts on.
+   §1 now gives a loop over `ls site/` instead of a file list, and states which of its sections
+   were re-measured and when. **Then it happened again inside the fix.** The pull request
+   correcting §1 to 1.18.0 sat open for a day, 1.19.0 was deployed from `main` underneath it, and
+   the correction would have landed stale. Caught on rebase, on 2026-12-07. A status table cannot
+   be made correct by being careful about it — it is wrong whenever anything else is right — so
+   §1 now dates every row as a snapshot and gives the commands that read the live numbers.
 
 **So: verify site state with `curl` from Claude Code and diff against `site/index.html`.** Do
 not assert what the live site says on the strength of a chat fetch. The page's own `Version` /

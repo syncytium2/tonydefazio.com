@@ -667,9 +667,14 @@ the CV Tony sends to people.** What that link asserts, and what will make it wro
   altogether. **The next CV generated from Elements will have all four defects back**, and will
   disagree with this published copy on a date nobody picks. The durable fix is in Elements.
   `td-resume/cv/README.md` has the token-level diff.
-- **`defazio@umich.edu` remains in the header, deliberately.** `robots.txt` allows all crawlers,
-  so it is indexable and scrapable by design. Already public via the U-M directory and 60+
-  papers. Recorded here because it was a decision, not a side effect.
+- **`defazio@umich.edu` remains in the header, and Tony ruled on 2026-12-06 that it stays.**
+  `robots.txt` allows all crawlers, so it is indexable and scrapable by design. Asked directly
+  whether to take it out, he answered "Leave it in." Until that date this entry claimed the
+  address was "a decision, not a side effect", which was more than the record supported: the
+  handoff that published the CV described the added line as replacing the U-M address rather than
+  sitting beside it, and `NEXT_SESSION.md` §3a was opened on 2026-09-09 precisely because he had
+  never been told it stayed. He has now been told, shown the argument for removing it, and ruled.
+  §3a carries the evidence and the one condition that would reopen it.
 - **Every link in it goes to PubMed, since 1.10.5.** Until then 646 of its `/URI` annotations
   pointed at `umich.elements.symplectic.org`, baked in by Elements and resolving for nobody outside
   U-M. td-resume now points each citation at the paper on PubMed and drops the link from talks
@@ -840,8 +845,11 @@ is weaker and that difference is the point of this entry.** What those two links
   constraint. **Tony ruled on 2026-12-04: publish both.** Asked whether merging should publish
   his U-M address on this domain, given that the license forbids editing the PDF and that the
   senior author's address is in the 2019 paper, he chose "Yes, publish both": the addresses are
-  already public at the publisher and at PMC. **That ruling also closes `NEXT_SESSION.md` §3a**:
-  `defazio@umich.edu` stays in the CV header too.
+  already public at the publisher and at PMC. **That ruling is about the papers and nothing
+  else.** `NEXT_SESSION.md` §3a — whether the same address stays in the published CV header — was
+  a separate question, and was deliberately not read across from this one. It was put to him on
+  its own terms and answered on **2026-12-06: "Leave it in."** See §3a, now settled, for the
+  evidence he was shown and for the one thing that would make it live again.
 - **Both URLs are load-bearing outside this repository and must not move.** A cover letter and
   resume prepared in td-resume cite these addresses rather than the PMC copies, which is why the
   files are named for the journal, year and subject. If either has to move, the old path needs a
