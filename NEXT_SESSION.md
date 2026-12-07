@@ -180,8 +180,12 @@ python3 ~/Developer/armory/tools/inline_asset_drift.py \
   --pattern '<svg[^>]*class="(?:ga|ds) (?P<id>(?:ga|ds)-[a-z0-9-]+)"[\s\S]*?</svg>'
 ```
 
-Expect exactly three known rows: `ga-l` ORPHAN, `ga-b`/`ga-d` UNUSED. **A new row is a
-regression; those three are not.** `tools/make_public_cv.py` exists partly because of this gap —
+Expect exactly three known rows: `ga-l` ORPHAN, `ds-b`/`ga-d` UNUSED. **A new row is a
+regression; those three are not.** The unused pair is one model mark and one abstract, not two
+abstracts: the bugarach card reverted to the abstract `ga-b` on 2026-10-15 and left the mark
+`ds-b` unused, while the gaba_excites card kept the mark `ds-d` and left the abstract `ga-d`
+unused. README §2 lists the later additions — `ga-h` and `ga-y` ORPHAN, `ga-g` DRIFTED on
+purpose — which this count does not include. `tools/make_public_cv.py` exists partly because of this gap —
 the CV's generator is in the repo so the same weakness is not repeated for it.
 
 ## 7. Small things worth knowing
