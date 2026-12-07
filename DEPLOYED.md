@@ -683,6 +683,15 @@ showing the title, DeFazio first, and the Creative Commons Attribution notice.
   DRIFTED, `ds-b` and `ga-d` UNUSED. **README §2 and `NEXT_SESSION.md` §6 both call the second
   UNUSED row `ga-b`; the tool says `ds-b`.** Nothing in this deploy touched an SVG, so that
   disagreement predates it — but one of the two is wrong and neither has been checked.
+  **Checked and settled 2026-12-07, after Tony asked what the mismatch was: the tool is right
+  and both documents were wrong.** `ga-b` is bugarach's abstract and is embedded in the page, so
+  it cannot be UNUSED; the leftover is `ds-b`, bugarach's draughtsman model mark, drawn and never
+  used. Only draughtsman swapped its card to a model mark, which is why its abstract `ga-d` is
+  genuinely spare. The old wording would have waved through a real regression — `ga-b` going
+  UNUSED means bugarach's figure left the page. README §2 is corrected and `NEXT_SESSION.md` §6
+  no longer carries a list of its own; it points at README §2, per §5's rule about counts and
+  lists nobody recomputes. **The correction is to the documents only — no page and no figure
+  changed, so it needs no deploy of its own.** (1.19.0 was live by the time this was settled.)
 
 ## 1.16.0 — 2026-11-18 — repro-neuro-endo, a new RepTimer icon, and a Review and AI group
 
