@@ -290,8 +290,12 @@ python3 ~/Developer/armory/tools/inline_asset_drift.py \
   --pattern '<svg[^>]*class="(?:ga|ds) (?P<id>(?:ga|ds)-[a-z0-9-]+)"[\s\S]*?</svg>'
 ```
 
-Expect exactly three known rows: `ga-l` ORPHAN, `ga-b`/`ga-d` UNUSED. **A new row is a
-regression; those three are not.** `tools/make_public_cv.py` exists partly because of this gap —
+**Do not expect a count here. The current list is in README §2, which is kept up to date.**
+This file said "exactly three known rows: `ga-l` ORPHAN, `ga-b`/`ga-d` UNUSED", and by
+2026-12-07 that was wrong twice over: there are six known rows, and `ga-b` was never one of them
+— it is on the bugarach card, and the leftover is `ds-b`. **A row README §2 does not list is a
+regression.** That is the shape §5 argues for: a list nobody recomputes goes stale exactly the
+way a count does. `tools/make_public_cv.py` exists partly because of this gap —
 the CV's generator is in the repo so the same weakness is not repeated for it.
 
 ## 7. Small things worth knowing
