@@ -1,3 +1,9 @@
 node_modules/
 .wrangler/
 .DS_Store
+
+# Worktrees live under .claude/, which is now a tracked directory. Without this line a
+# `git add -A` in the main checkout would stage every worktree in it. The main checkout also
+# excludes it in .git/info/exclude, which is per-clone and not committed; this is the copy
+# that travels with the repository.
+.claude/worktrees/
