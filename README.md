@@ -603,8 +603,11 @@ the CV Tony sends to people.** What that link asserts, and what will make it wro
 
 - **It is Tony's current CV, with student names removed.** Built by
   [`tools/make_public_cv.py`](tools/make_public_cv.py) from `td-resume/cv/defazio_cv_2026b.docx`.
-  13 pages, PDF 1.7, letter, no JavaScript, not encrypted, MD5 `97593acfb3d6c5f66ca264abc38d4a13`
-  (rebuilt 2026-10-19 for 1.10.5; 1.10.3 was `aef30e89…`, 1.9.1 `8195c30d…`, the 1.7.0 build 11
+  13 pages, PDF 1.7, letter, no JavaScript, not encrypted, MD5 `8d439e46960ba064d35016f9262f4204`
+  (rebuilt 2026-12-12 for 1.19.1: the 2026 paper as published, no longer in press, and the
+  Responsible Conduct of Research entry as 2012-2015; this build's text is Liberation Sans, not
+  Arial, because the machine's LibreOffice could not reach the system fonts that day; 1.10.5 was
+  `97593acf…`, rebuilt 2026-10-19; 1.10.3 was `aef30e89…`, 1.9.1 `8195c30d…`, the 1.7.0 build 11
   pages, `a638bec0…`). LibreOffice stamps a
   creation time into the file, so a rebuild from the same source has a different MD5.
   Rebuild with `python3 tools/make_public_cv.py <the .docx> out/`.
