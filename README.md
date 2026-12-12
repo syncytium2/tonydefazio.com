@@ -603,10 +603,11 @@ the CV Tony sends to people.** What that link asserts, and what will make it wro
 
 - **It is Tony's current CV, with student names removed.** Built by
   [`tools/make_public_cv.py`](tools/make_public_cv.py) from `td-resume/cv/defazio_cv_2026b.docx`.
-  13 pages, PDF 1.7, letter, no JavaScript, not encrypted, MD5 `8d439e46960ba064d35016f9262f4204`
-  (rebuilt 2026-12-12 for 1.19.1: the 2026 paper as published, no longer in press, and the
-  Responsible Conduct of Research entry as 2012-2015; this build's text is Liberation Sans, not
-  Arial, because the machine's LibreOffice could not reach the system fonts that day; 1.10.5 was
+  13 pages, PDF 1.7, letter, no JavaScript, not encrypted, MD5 `b52408df9bd4dacab31ad22c2b584d00`
+  (rebuilt 2026-12-12 for 1.19.2: the 2026 paper as published, no longer in press, and the
+  Responsible Conduct of Research entry as 2012-2015; 1.19.1, the same day, was the same text set
+  in Liberation Sans because LibreOffice 26.8 headless did not see the system fonts, fixed by
+  copying Arial and Helvetica into its profile's `user/fonts`; 1.10.5 was
   `97593acf…`, rebuilt 2026-10-19; 1.10.3 was `aef30e89…`, 1.9.1 `8195c30d…`, the 1.7.0 build 11
   pages, `a638bec0…`). LibreOffice stamps a
   creation time into the file, so a rebuild from the same source has a different MD5.
@@ -697,8 +698,9 @@ and what will make it wrong:
 
 - **It is Tony's technical resume, and it is not built here.** td-resume builds it as
   `out/technical.pdf` from `variants/technical.md` (td-resume `main`, commit `62b2871`); this repo
-  holds a copy. 2 pages, letter, no JavaScript, MD5 `2f57f1623d32c0883d06d1f99c9bb465`, stamped
-  `Version 0.2.1 · Version date 2026-10-14` on the page. Unlike the CV there is no generator in this repo, so **a resume rebuilt in td-resume does
+  holds a copy. 2 pages, letter, no JavaScript, MD5 `af8efda4b736da148783fd43403c0cd9` (rebuilt 2026-12-12 for 1.19.2
+  from td-resume branch `mni`: the 2026 paper as published, the Igor suite as 2000-2024 with no
+  line count; the 1.10.3 copy was `2f57f162…`). Unlike the CV there is no generator in this repo, so **a resume rebuilt in td-resume does
   not reach the site until someone copies it in and deploys.** Do not hand-edit the PDF.
 - **It is the electrophysiology-led cut**, made from the variant written for one lab with the
   lab-specific material and the location line removed. Tony, 2026-10-13: "the ephys leading
