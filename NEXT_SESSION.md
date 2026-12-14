@@ -2,8 +2,8 @@
 
 Handoff written **2026-09-09**, replacing one written 2026-09-02 that had gone stale at 1.5.1
 while the site moved to 1.7.0. Everything below was verified against the live site and the repo
-on that date, not recalled. **§3a was re-verified on 2026-12-06 and §1 on 2026-12-07, and both
-say so; every other section still carries its September measurements and is three months old.**
+on that date, not recalled. **§3a was re-verified on 2026-12-06 and §1 on 2026-12-14, and both
+say so; §2's list of carded sites was brought up to date on 2026-12-14; every other section still carries its September measurements and is three months old.**
 Re-verify before
 trusting any of it — this file is exactly the kind of document §3 of the README warns about, and
 it has already been wrong twice: once at 1.5.1, and once by sitting at 1.16.0 while the site went
@@ -17,10 +17,10 @@ while a pull request carrying that very correction sat open and 1.19.0 went live
 status table is the worst place in this repository to write a number down, so read it as history
 and run the commands.
 
-| | as measured 2026-12-07 |
+| | as measured 2026-12-14 |
 |---|---|
-| Live | https://tonydefazio.com — **1.19.0**, deployed 2026-12-06; see `DEPLOYED.md` 1.19.0 |
-| Cloudflare version ID | `d66f39c2-6c98-45cb-9c4f-117dd5370a63` |
+| Live | https://tonydefazio.com — **1.20.0**, deployed 2026-12-14; see `DEPLOYED.md` 1.20.0 |
+| Cloudflare version ID | `57cc935f-66ef-4513-aa6a-bc307b6ff853` |
 | Served vs `site/` | every file in `site/` **byte-identical** to the edge, `index.html` included |
 | Version agreement | `package.json`, the live masthead and `DEPLOYED.md` all agreed |
 
@@ -34,8 +34,8 @@ grep -o '^## [0-9][0-9.]*' DEPLOYED.md | sed 's/^## //' | sort -V | tail -1
 
 All three must agree once a deploy has landed. **`DEPLOYED.md` is not in version order** — 1.7.0
 is its first section and 1.5.0 its second — so the third command sorts the headings rather than
-taking the first, which is why it is a pipeline and not a `grep -m1`. Checked 2026-12-07: all
-three answer `1.19.0`.
+taking the first, which is why it is a pipeline and not a `grep -m1`. Checked 2026-12-14: all
+three answer `1.20.0`.
 
 `site/` is not counted here on purpose — §5, entry 4. To check what is served against what is in
 the repository, ask the directory rather than a list someone wrote down:
@@ -89,8 +89,8 @@ in `cv.pdf` or a served paper would pass it. For a change that adds or rebuilds 
 
 ## 2. What this is
 
-One static page in `site/`, **no build step**, deployed to Cloudflare Workers. It routes to eleven
-destinations (Before You Send, HHhero, ionhomie, ml2dl, gaba_excites, draughtsman, It Looked Right, Colonel Kernel, no_peak, bugarach, The Murderboard)
+One static page in `site/`, **no build step**, deployed to Cloudflare Workers. It routes to the
+destinations with cards (Before You Send, HHhero, ionhomie, ml2dl, gaba_excites, draughtsman, It Looked Right, Colonel Kernel, no_peak, bugarach, cerebro, fireflies, The Murderboard; cerebro and fireflies since 1.20.0)
 and, since 1.7.0, serves Tony's CV. Since 1.10.0 it also serves his technical resume at
 `/resume.pdf`, which is built in td-resume and only copied here (README §3).
 
