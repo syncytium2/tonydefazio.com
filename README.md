@@ -10,7 +10,7 @@ on 2026-09-04, when its GitHub Pages certificate finally issued; before that its
 at the repository.
 
 Since 1.14.0 a switch above the groups shows the sites three ways: **Cards** (the default),
-**Icons** and **List**. Icons and List also carry five live subdomains that have no card
+**Icons** and **List**. Icons and List also carry live subdomains that have no card
 (beta_max, Bloodhound, homunculus, Overlook, RepTimer) under "More sites", at Tony's request on
 2026-11-06. Four of the five set `noindex`; linking them here makes them easier to find, and
 Tony chose that. The group says the page's shared claims are checked for the carded sites only.
@@ -24,7 +24,13 @@ repository is private). repro-neuro-endo (`hpg.tonydefazio.com`, the reproductiv
 axis) joined in 1.16.0 with its own favicon, and RepTimer's icon was recopied that day: the site had
 replaced its red barbell with a blue weight plate, and the inline copy does not follow on its own. cerebro
 (`cerebro.tonydefazio.com`, electrophysiology analysis in the browser) joined Tools in Icons and List in 1.19.0,
-the day it went live, with its own favicon and no card; its repository is private.
+the day it went live, with its own favicon and no card; its repository is private. **Since 1.20.0
+cerebro has a card in Tools, and fireflies (`fireflies.tonydefazio.com`, calcium-imaging plots and
+mixed models) joined beside it with a card and a monogram, at Tony's request on 2026-12-14.**
+Both figures are drawn in this repository from simulated data: `tools/make_cerebro_figure.py`
+(the Detect screen: a trace, a dashed threshold, a dot under each detected event, and the review
+gallery) and `tools/make_fireflies_figure.py` (the before-and-after figure: cells, slice means and
+the group mean, four groups). Neither repository is public.
 In the same release Tony moved beta_max, hummerbat, repro-neuro-endo and homunculus into Education
 and Bloodhound into Review and AI, leaving Overlook and RepTimer under "More sites". Icons and List
 now open with one note that they list sites without cards, and that the page's shared claims are
@@ -44,6 +50,8 @@ rel="noopener"`), at Tony's request, so tonydefazio.com stays open behind it. Sa
 | [ml2dl.tonydefazio.com](https://ml2dl.tonydefazio.com) | ml2dl — deep learning built up from its parts, on models small enough to see every number. A development preview; **its repository is private.** Added 2026-09-25 |
 | [gaba.tonydefazio.com](https://gaba.tonydefazio.com) | gaba_excites — a patch-clamp rig for teaching excitability (UM Physiol 578): six cell models, current and voltage clamp, a live oscilloscope, and a movable GABA reversal. Added 2026-09-23; card text refreshed 2026-11-03 |
 | [lookedright.tonydefazio.com](https://lookedright.tonydefazio.com) | It Looked Right — four challenges in working with coding agents, for researchers. Ships out of [`short-course`](https://github.com/syncytium2/short-course). Added 2026-08-28 |
+| [cerebro.tonydefazio.com](https://cerebro.tonydefazio.com) | cerebro — detect and review action currents in loose-patch PatchMaster recordings, in the browser; nothing is uploaded. A port of the lab's Igor procedures. **Its repository is private.** Listed 2026-12-06; card added 2026-12-14 |
+| [fireflies.tonydefazio.com](https://fireflies.tonydefazio.com) | fireflies — an R toolkit for calcium imaging: cells, slices and groups on one figure, and mixed models that respect the nesting. The site is a gallery on simulated data; running it on your own data is planned, not built. **Its repository is private.** Added 2026-12-14 |
 | [kernel.tonydefazio.com](https://kernel.tonydefazio.com) | Colonel Kernel — calcium-imaging convolution / deconvolution |
 | [nopeak.tonydefazio.com](https://nopeak.tonydefazio.com) | no_peak — CLUSTER hormone pulse detection |
 | [bugarach.tonydefazio.com](https://bugarach.tonydefazio.com) | bugarach — coordinated-event detection + raster viewer |
@@ -176,6 +184,8 @@ had one, so a card is recognisable before its title is read:
 | It Looked Right | `#8A5D0F` | the site's own caution ochre |
 | Colonel Kernel | `#7A1FC4` | its `--accent-solid` |
 | no_peak | `#1F63B8` | its `--accent`, darkened to clear AA on white |
+| cerebro | `#9A2FA0` | cerebro's own `--purple` (`#8a3fb5`), turned toward magenta to stand clear of colonel_kernel. Hue 297, between colonel_kernel's 273 and ml2dl's 327. 6.4:1 on white |
+| fireflies | `#3D7A1A` | fireflies' own `--glow` chartreuse (`#e6f45f`, on a dark ground), darkened. Hue 98, in the gap between HHhero's olive 68 and draughtsman's green 150. 5.3:1 on white |
 | bugarach | `#0E6674` | assigned here — bugarach's own site is neutral |
 | The Murderboard | `#8A1C2B` | its `--blood` |
 
@@ -302,7 +312,7 @@ are still generated on purpose so either card can be swapped in one line. **Neit
 regression; a NEW row is.** **Corrected 2026-12-07: this said `ga-b` / `ga-d` UNUSED, "the two
 abstracts the model marks replaced", and both halves were wrong. Only one abstract was replaced,
 and `ga-b` is on the bugarach card — so `ga-b` turning up UNUSED would be a real regression,
-which the old wording would have waved through as known.** Since 1.12.0 `ga-h` (HHhero) is a third known ORPHAN: it is generated in this repository by `tools/make_hhhero_figure.py`, not in the darkroom. Since 1.12.3 `ga-g` (gaba_excites) reports DRIFTED on purpose: the card carries the Old school scope that gaba_excites rendered from its own code (`sim.ts` and `render.mjs`, in the darkroom's `gaba_excites/2026-11-03_card-oldschool/`). `make_figures.py` still draws the older three-trace figure. Do not regenerate it over the card. Since 1.13.0 `ga-y` (Before You Send) is a fourth ORPHAN: it is drawn by hand in `site/index.html`, from the site's own `sales1` draft.
+which the old wording would have waved through as known.** Since 1.12.0 `ga-h` (HHhero) is a third known ORPHAN: it is generated in this repository by `tools/make_hhhero_figure.py`, not in the darkroom. Since 1.12.3 `ga-g` (gaba_excites) reports DRIFTED on purpose: the card carries the Old school scope that gaba_excites rendered from its own code (`sim.ts` and `render.mjs`, in the darkroom's `gaba_excites/2026-11-03_card-oldschool/`). `make_figures.py` still draws the older three-trace figure. Do not regenerate it over the card. Since 1.13.0 `ga-y` (Before You Send) is a fourth ORPHAN: it is drawn by hand in `site/index.html`, from the site's own `sales1` draft. Since 1.20.0 `ga-c` (cerebro) and `ga-f` (fireflies) are a fifth and sixth ORPHAN: like `ga-h`, each is generated in this repository, by `tools/make_cerebro_figure.py` and `tools/make_fireflies_figure.py`.
 
 Exit 0 clean, 1 on DRIFTED or ORPHAN, **2 on a precondition failure** — a distinction worth
 respecting: 2 means it could not look, and must never be spent as though it had looked. Today it
@@ -442,11 +452,14 @@ the page. What the cards still assert:
     Fuller's API Blueprint parser, last released 2020) but nothing has been uploaded. The import
     name, the CLI and the repository all keep the unabbreviated spelling.
 - **The `Born` stamps.** Each is the destination repository's **first commit**, read from
-  `git log --reverse` on 2026-09-03 (gaba_excites on 2026-09-23, ml2dl on 2026-09-25, ionhomie on 2026-10-20, HHhero on 2026-11-02): HHhero `c288c74` 2026-10-30 · ionhomie `98282a8` 2026-10-20 · ml2dl `4c7ecae` 2026-09-23 · gaba_excites `c134eaf` 2026-09-21 · draughtsman `ddc332f` 2026-09-01 · short-course `5a6ffc4`
+  `git log --reverse` on 2026-09-03 (gaba_excites on 2026-09-23, ml2dl on 2026-09-25, ionhomie on 2026-10-20, HHhero on 2026-11-02, cerebro and fireflies on 2026-12-14): fireflies `db0013c` 2025-12-15 · cerebro `fb58827` 2026-09-18 · HHhero `c288c74` 2026-10-30 · ionhomie `98282a8` 2026-10-20 · ml2dl `4c7ecae` 2026-09-23 · gaba_excites `c134eaf` 2026-09-21 · draughtsman `ddc332f` 2026-09-01 · short-course `5a6ffc4`
   2026-08-26 · colonel_kernel `511893f` 2026-06-21 · no_peak `1827d70` 2026-08-07 · bugarach
   `3622dee` 2026-08-10 · murderboard `4a92748` 2026-07-20. Emitted as `<time datetime=…>` so a
   consumer can read them without scraping prose — the contract bugarach already offers and
   short-course does not.
+  **fireflies is dated from the toolkit, not the site.** `fireflies-site`, which serves the page,
+  was started with fresh history on 2026-12-13 (`a0bd5d9`) so that none of the private history
+  would be published. The card is about the toolkit, which is what was born on 2025-12-15.
   **Born only: no version, no revised date.** Those move on every upstream commit and this page
   has no build step, so a copy of either would be a second source that rots silently. Born is
   immutable by construction, and both repos that publish it say so — `no_peak/src/version.ts:2`
