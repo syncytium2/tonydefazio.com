@@ -3,9 +3,9 @@
 | | |
 |---|---|
 | **Worker** | `tonydefazio-com` |
-| **Version ID** | `d66f39c2-6c98-45cb-9c4f-117dd5370a63` |
-| **Deployed** | 2026-12-06 |
-| **Site version** | 1.19.0 |
+| **Version ID** | `57cc935f-66ef-4513-aa6a-bc307b6ff853` |
+| **Deployed** | 2026-12-14 |
+| **Site version** | 1.20.0 |
 | **Commit** | see `git log` for the commit this file lands in |
 | **Account** | tony.defazio@gmail.com (`9915fb1a39095fa035bccfd49c9434d7`) |
 
@@ -595,6 +595,24 @@ Verified after, by `curl` with a cache-busting query: all six files byte-identic
 `www` byte-identical to `site/index.html`; nine `class="card"`; the `atp` label present; one
 `<script`, the JSON-LD block; masthead 1.11.2; 0 matches for `beacon.min.js`. The figure drift
 check run against the served page: the three known rows only.
+
+## 1.20.0 — 2026-12-14 — cerebro and fireflies get cards in Tools
+
+Version ID `57cc935f-66ef-4513-aa6a-bc307b6ff853`, deployed from `main` through `tools/predeploy.py`
+(1.20.0 against a live 1.19.2) after pull request #9 was merged. One asset uploaded: `/index.html`.
+Tony asked for it on 2026-12-14 ("add fireflies and cerebro to the main website", then "merge and
+deploy").
+
+cerebro, in Icons and List since 1.19.0, gets a card in Tools. fireflies (`fireflies.tonydefazio.com`,
+live since 2026-12-13) joins with a card, an `ff` monogram in Icons and List, and entries in the
+footer and the JSON-LD. Both figures are drawn in this repository from simulated data by
+`tools/make_cerebro_figure.py` and `tools/make_fireflies_figure.py`.
+
+Verified after, by `curl` with a cache-busting query: every file in `site/` byte-identical to the
+edge (`/` for the page, `/thanks` for `thanks.html`); `www` byte-identical; fourteen `class="card`;
+one `<script`, the JSON-LD block; Version 1.20.0, dated 2026-12-14; 0 matches for `beacon.min.js`;
+91 `target="_blank" rel="noopener"`; cerebro and fireflies each linked five times (card, icon,
+list, footer, JSON-LD); both subdomains answer 200.
 
 ## 1.19.0 — 2026-12-06 — cerebro joins Tools in Icons and List
 
