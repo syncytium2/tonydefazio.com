@@ -614,6 +614,40 @@ one `<script`, the JSON-LD block; Version 1.20.0, dated 2026-12-14; 0 matches fo
 91 `target="_blank" rel="noopener"`; cerebro and fireflies each linked five times (card, icon,
 list, footer, JSON-LD); both subdomains answer 200.
 
+## 1.19.2 — 2026-12-12 — the public CV and resume rebuilt in Arial and Helvetica
+
+Version ID `8e4cd292-d4ca-4343-9a11-0d3e630b0209`, deployed from `main` at 14:19 (Cloudflare
+19:19:26 UTC), six minutes after 1.19.1. Assets changed: `/index.html`, `/cv.pdf` and
+`/resume.pdf`.
+
+The CV is the 1.19.1 text again, now set in Arial and Helvetica: LibreOffice 26.8 headless had not
+seen the system fonts, and copying Arial and Helvetica into its profile's `user/fonts` fixed it.
+CV MD5 `b52408df9bd4dacab31ad22c2b584d00`. The resume is the technical variant rebuilt from
+td-resume branch `mni`: the 2026 paper as published, and the Igor suite as 2000-2024 with no line
+count. Resume MD5 `af8efda4b736da148783fd43403c0cd9`. README §3 has both builds.
+
+Verified after, by the session that deployed it: checked at the edge (commit `5aa2449`).
+
+## 1.19.1 — 2026-12-12 — the public CV rebuilt with the 2026 paper as published
+
+Version ID `b1e9246d-b64e-439a-8f67-7ed420232f88`, deployed from `main` at 14:13 (Cloudflare
+19:13:46 UTC). Assets changed: `/index.html` and `/cv.pdf`.
+
+The public CV rebuilt from td-resume `cv/defazio_cv_2026b.docx` of 2026-12-12: the 2026 paper is
+in the journal list rather than In Press, and the Responsible Conduct of Research entry reads
+2012-2015. This build was set in Liberation Sans, not Arial, because LibreOffice could not reach
+the system fonts. 1.19.2 replaced it six minutes later. CV MD5
+`8d439e46960ba064d35016f9262f4204`.
+
+Verified after, by the session that deployed it: the served CV's MD5 matched, and 0 of the 15
+redacted names were found in it (commit `3649e7a`).
+
+**Added 2026-12-14, after the fact.** Neither deploy was written up here when it happened. Version
+IDs and times come from `npx wrangler deployments list`. Each one is matched to its release
+because it landed seconds before the commit that recorded it: 14:13:46 against 14:14:03, and
+14:19:26 against 14:19:42. The changed assets are the `site/` files each commit touched, not
+Wrangler's upload log, and the checks are the ones those commit messages report.
+
 ## 1.19.0 — 2026-12-06 — cerebro joins Tools in Icons and List
 
 Version ID `d66f39c2-6c98-45cb-9c4f-117dd5370a63`, deployed from `main` through `tools/predeploy.py`
