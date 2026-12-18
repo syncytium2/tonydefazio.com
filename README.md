@@ -27,7 +27,11 @@ replaced its red barbell with a blue weight plate, and the inline copy does not 
 the day it went live, with its own favicon and no card; its repository is private. **Since 1.20.0
 cerebro has a card in Tools, and fireflies (`fireflies.tonydefazio.com`, calcium-imaging plots and
 mixed models) joined beside it with a card and a monogram, at Tony's request on 2026-12-14.**
-Both figures are drawn in this repository from simulated data: `tools/make_cerebro_figure.py`
+**Since 1.21.0 nwb-roundtrip
+(`nwb-roundtrip.tonydefazio.com`, patch-clamp recordings to NWB and back, byte for byte) is in Tools in Icons and
+List, after fireflies, with its own favicon (an ouroboros) copied inline and no card, at Tony's request on
+2026-12-18, the day its page went live; its repository is public.**
+Both figures (cerebro's and fireflies') are drawn in this repository from simulated data: `tools/make_cerebro_figure.py`
 (the Detect screen: a trace, a dashed threshold, a dot under each detected event, and the review
 gallery) and `tools/make_fireflies_figure.py` (the before-and-after figure: cells, slice means and
 the group mean, four groups). Neither repository is public.
@@ -52,6 +56,7 @@ rel="noopener"`), at Tony's request, so tonydefazio.com stays open behind it. Sa
 | [lookedright.tonydefazio.com](https://lookedright.tonydefazio.com) | It Looked Right — four challenges in working with coding agents, for researchers. Ships out of [`short-course`](https://github.com/syncytium2/short-course). Added 2026-08-28 |
 | [cerebro.tonydefazio.com](https://cerebro.tonydefazio.com) | cerebro — detect and review action currents in loose-patch PatchMaster recordings, in the browser; nothing is uploaded. A port of the lab's Igor procedures. **Its repository is private.** Listed 2026-12-06; card added 2026-12-14 |
 | [fireflies.tonydefazio.com](https://fireflies.tonydefazio.com) | fireflies — an R toolkit for calcium imaging: cells, slices and groups on one figure, and mixed models that respect the nesting. The site is a gallery on simulated data; running it on your own data is planned, not built. **Its repository is private.** Added 2026-12-14 |
+| [nwb-roundtrip.tonydefazio.com](https://nwb-roundtrip.tonydefazio.com) | nwb-roundtrip — converts PatchMaster `.dat` and Axon `.abf` recordings to NWB so that the original file can be rebuilt from the NWB file byte for byte. A command-line tool; the site is its page. No card: Icons and List only. Listed 2026-12-18 |
 | [kernel.tonydefazio.com](https://kernel.tonydefazio.com) | Colonel Kernel — calcium-imaging convolution / deconvolution |
 | [nopeak.tonydefazio.com](https://nopeak.tonydefazio.com) | no_peak — CLUSTER hormone pulse detection |
 | [bugarach.tonydefazio.com](https://bugarach.tonydefazio.com) | bugarach — coordinated-event detection + raster viewer |
