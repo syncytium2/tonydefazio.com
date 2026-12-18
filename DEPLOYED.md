@@ -596,6 +596,27 @@ Verified after, by `curl` with a cache-busting query: all six files byte-identic
 `<script`, the JSON-LD block; masthead 1.11.2; 0 matches for `beacon.min.js`. The figure drift
 check run against the served page: the three known rows only.
 
+## 1.21.0 — 2026-12-18 — nwb-roundtrip joins Tools in Icons and List
+
+Version ID `0c646da1-38a5-4d50-af36-739fa4c88282`, deployed from `main` through `tools/predeploy.py`
+(1.21.0 against a live 1.20.0). One asset uploaded: `/index.html`. Tony asked for it on the day the
+page went live at its estate address ("yes, deploy the icon and add it to tonydefazio.com").
+
+nwb-roundtrip (`nwb-roundtrip.tonydefazio.com`, patch-clamp recordings to NWB and back, byte for
+byte) joins Tools in Icons and List, after fireflies, with its own favicon (an ouroboros) copied
+inline. It has no card. Its repository is public.
+
+Looked at before the upload, in a headless browser from `file://`: the icon in Icons and the row in
+List, no console error.
+
+Verified after, by `curl` with a cache-busting query: all nine files byte-identical to `site/`
+(`/` for the page, `/thanks` for `thanks.html`); `www` byte-identical; fourteen `class="card`;
+one `<script`, the JSON-LD block; Version 1.21.0; 0 matches for `beacon.min.js`; 93
+`target="_blank" rel="noopener"`; nwb-roundtrip linked twice (icon and list);
+`nwb-roundtrip.tonydefazio.com` answers 200 and serves its page byte for byte (that site's own deploy
+check, made through Cloudflare's resolver: the deploying computer's DNS cache still held the new
+name as missing).
+
 ## 1.20.0 — 2026-12-14 — cerebro and fireflies get cards in Tools
 
 Version ID `57cc935f-66ef-4513-aa6a-bc307b6ff853`, deployed from `main` through `tools/predeploy.py`
@@ -903,24 +924,3 @@ npx wrangler delete --name tonydefazio-com
 
 Removes the Worker **and** both DNS records, returning the apex and www to the empty state
 they were in before 2026-08-25. Nothing else on the zone is affected.
-
-## 1.21.0 — 2026-12-18 — nwb-roundtrip joins Tools in Icons and List
-
-Version ID `0c646da1-38a5-4d50-af36-739fa4c88282`, deployed from `main` through `tools/predeploy.py`
-(1.21.0 against a live 1.20.0). One asset uploaded: `/index.html`. Tony asked for it on the day the
-page went live at its estate address ("yes, deploy the icon and add it to tonydefazio.com").
-
-nwb-roundtrip (`nwb-roundtrip.tonydefazio.com`, patch-clamp recordings to NWB and back, byte for
-byte) joins Tools in Icons and List, after fireflies, with its own favicon (an ouroboros) copied
-inline. It has no card. Its repository is public.
-
-Looked at before the upload, in a headless browser from `file://`: the icon in Icons and the row in
-List, no console error.
-
-Verified after, by `curl` with a cache-busting query: all nine files byte-identical to `site/`
-(`/` for the page, `/thanks` for `thanks.html`); `www` byte-identical; fourteen `class="card`;
-one `<script`, the JSON-LD block; Version 1.21.0; 0 matches for `beacon.min.js`; 93
-`target="_blank" rel="noopener"`; nwb-roundtrip linked twice (icon and list);
-`nwb-roundtrip.tonydefazio.com` answers 200 and serves its page byte for byte (that site's own deploy
-check, made through Cloudflare's resolver: the deploying computer's DNS cache still held the new
-name as missing).
