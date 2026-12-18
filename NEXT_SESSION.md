@@ -2,7 +2,7 @@
 
 Handoff written **2026-09-09**, replacing one written 2026-09-02 that had gone stale at 1.5.1
 while the site moved to 1.7.0. Everything below was verified against the live site and the repo
-on that date, not recalled. **§3a was re-verified on 2026-12-06 and §1 on 2026-12-14, and both
+on that date, not recalled. **§3a was re-verified on 2026-12-06 and §1 on 2026-12-18, and both
 say so; §2's list of carded sites was brought up to date on 2026-12-14; every other section still carries its September measurements and is three months old.**
 Re-verify before
 trusting any of it — this file is exactly the kind of document §3 of the README warns about, and
@@ -17,10 +17,10 @@ while a pull request carrying that very correction sat open and 1.19.0 went live
 status table is the worst place in this repository to write a number down, so read it as history
 and run the commands.
 
-| | as measured 2026-12-14 |
+| | as measured 2026-12-18 |
 |---|---|
-| Live | https://tonydefazio.com — **1.20.0**, deployed 2026-12-14; see `DEPLOYED.md` 1.20.0 |
-| Cloudflare version ID | `57cc935f-66ef-4513-aa6a-bc307b6ff853` |
+| Live | https://tonydefazio.com — **1.21.0**, deployed 2026-12-18; see `DEPLOYED.md` 1.21.0 |
+| Cloudflare version ID | `0c646da1-38a5-4d50-af36-739fa4c88282` |
 | Served vs `site/` | every file in `site/` **byte-identical** to the edge, `index.html` included |
 | Version agreement | `package.json`, the live masthead and `DEPLOYED.md` all agreed |
 
@@ -34,8 +34,8 @@ grep -o '^## [0-9][0-9.]*' DEPLOYED.md | sed 's/^## //' | sort -V | tail -1
 
 All three must agree once a deploy has landed. **`DEPLOYED.md` is not in version order** — 1.7.0
 is its first section and 1.5.0 its second — so the third command sorts the headings rather than
-taking the first, which is why it is a pipeline and not a `grep -m1`. Checked 2026-12-14: all
-three answer `1.20.0`.
+taking the first, which is why it is a pipeline and not a `grep -m1`. Checked 2026-12-18: all
+three answer `1.21.0`.
 
 `site/` is not counted here on purpose — §5, entry 4. To check what is served against what is in
 the repository, ask the directory rather than a list someone wrote down:
