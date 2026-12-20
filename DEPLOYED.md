@@ -3,9 +3,9 @@
 | | |
 |---|---|
 | **Worker** | `tonydefazio-com` |
-| **Version ID** | `0c646da1-38a5-4d50-af36-739fa4c88282` |
-| **Deployed** | 2026-12-18 |
-| **Site version** | 1.21.0 |
+| **Version ID** | `29ccd19a-374e-498b-98bd-9fff4ae7e1fd` |
+| **Deployed** | 2026-12-19 |
+| **Site version** | 1.21.1 |
 | **Commit** | see `git log` for the commit this file lands in |
 | **Account** | tony.defazio@gmail.com (`9915fb1a39095fa035bccfd49c9434d7`) |
 
@@ -595,6 +595,35 @@ Verified after, by `curl` with a cache-busting query: all six files byte-identic
 `www` byte-identical to `site/index.html`; nine `class="card"`; the `atp` label present; one
 `<script`, the JSON-LD block; masthead 1.11.2; 0 matches for `beacon.min.js`. The figure drift
 check run against the served page: the three known rows only.
+
+## 1.21.1 — 2026-12-19 — two open-access papers on volatile metabolomics of melanoma
+
+Version ID `29ccd19a-374e-498b-98bd-9fff4ae7e1fd`, deployed from `main` through `tools/predeploy.py`
+(1.21.1 against a live 1.21.0). Three assets uploaded: `/index.html` (the masthead stamp only),
+`/plosone-2010-melanoma-volatiles.pdf` and `/metabolomics-2013-melanoma-volatiles.pdf`. Tony asked
+for it on 2026-12-19 ("do it"), so that a td-resume cover letter can link the papers themselves.
+Nothing on the page links to them.
+
+Both are the publishers' PDFs, unmodified, and both are Creative Commons Attribution:
+
+- Abaffy T, Duncan R, Riemer DD, Tietje O, Elgart G, Milikowski C, DeFazio RA. *PLoS One*
+  5(11):e13813, 2010. PMID 21079799, PMC2973952, DOI 10.1371/journal.pone.0013813. The paper's own
+  copyright line: "an open-access article distributed under the terms of the Creative Commons
+  Attribution License". From journals.plos.org. 12 pages, 957,838 bytes, MD5
+  `e42da670a8c1c2d947aad1c401b6056c`.
+- Abaffy T, Möller MG, Riemer DD, Milikowski C, DeFazio RA. *Metabolomics* 9(5):998–1008, 2013.
+  PMID 24039618, PMC3769583, DOI 10.1007/s11306-013-0523-z. "© The Author(s) 2013 ... distributed
+  under the terms of the Creative Commons Attribution License". From PubMed Central's open-access
+  bucket (`PMC3769583.1.pdf`, `license_code` CC BY). 11 pages, 1,487,284 bytes, MD5
+  `b1fa2b97c620a22a79690853c680e7a6`.
+
+The licences were read from PubMed Central's records and from each PDF's own text on 2026-12-19.
+The papers print their authors' affiliations and a corresponding author's address, as published.
+
+Verified after, by `curl` with a cache-busting query: all eleven files byte-identical to `site/` on
+the apex and on `www` (`/` for the page, `/thanks` for `thanks.html`); both new files 200 and
+`application/pdf`, page-one titles read back off the live address; Version 1.21.1; 0 matches for
+`beacon.min.js`.
 
 ## 1.21.0 — 2026-12-18 — nwb-roundtrip joins Tools in Icons and List
 

@@ -85,6 +85,12 @@ site/jneurosci-2019-kisspeptin-dynamic-clamp.pdf
 site/jneurosci-2014-kisspeptin-gaba.pdf
                     the 2014 Journal of Neuroscience paper (§3), the publisher's
                     version of record, CC BY-NC-SA 4.0 per Crossref, 2.3 MB
+site/plosone-2010-melanoma-volatiles.pdf
+                    Abaffy et al. 2010, PLoS One 5(11):e13813 (PMID 21079799), the
+                    publisher's PDF, CC BY, 0.9 MB; added 1.21.1
+site/metabolomics-2013-melanoma-volatiles.pdf
+                    Abaffy et al. 2013, Metabolomics 9(5):998-1008 (PMID 24039618),
+                    the publisher's PDF from PubMed Central, CC BY, 1.4 MB; added 1.21.1
 ```
 
 **The three papers are 9.9 MB of the 10.6 MB in `site/`** — fourteen times everything else put
@@ -266,7 +272,8 @@ Check the files by hand; each should be `200` with `content-type: application/pd
 
 ```bash
 for f in cv.pdf resume.pdf jne-2026-kisspeptin-calcium.pdf \
-         jneurosci-2019-kisspeptin-dynamic-clamp.pdf jneurosci-2014-kisspeptin-gaba.pdf; do
+         jneurosci-2019-kisspeptin-dynamic-clamp.pdf jneurosci-2014-kisspeptin-gaba.pdf \
+         plosone-2010-melanoma-volatiles.pdf metabolomics-2013-melanoma-volatiles.pdf; do
   curl -sI "https://tonydefazio.com/$f" | sed -n "1p;/[Cc]ontent-[Tt]ype/p" | tr '\n' ' '; echo "<- $f"
 done
 ```
@@ -276,7 +283,8 @@ truncated file, which no header shows:
 
 ```bash
 for f in cv.pdf resume.pdf jne-2026-kisspeptin-calcium.pdf \
-         jneurosci-2019-kisspeptin-dynamic-clamp.pdf jneurosci-2014-kisspeptin-gaba.pdf; do
+         jneurosci-2019-kisspeptin-dynamic-clamp.pdf jneurosci-2014-kisspeptin-gaba.pdf \
+         plosone-2010-melanoma-volatiles.pdf metabolomics-2013-melanoma-volatiles.pdf; do
   curl -s "https://tonydefazio.com/$f" | cmp -s - "site/$f" && echo "SAME $f" || echo "DIFFERS $f"
 done
 ```
