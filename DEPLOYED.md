@@ -3,9 +3,9 @@
 | | |
 |---|---|
 | **Worker** | `tonydefazio-com` |
-| **Version ID** | `29ccd19a-374e-498b-98bd-9fff4ae7e1fd` |
+| **Version ID** | `b230a0ee-26c0-4cce-bbe0-d5a4126a271a` |
 | **Deployed** | 2026-12-19 |
-| **Site version** | 1.21.1 |
+| **Site version** | 1.21.2 |
 | **Commit** | see `git log` for the commit this file lands in |
 | **Account** | tony.defazio@gmail.com (`9915fb1a39095fa035bccfd49c9434d7`) |
 
@@ -595,6 +595,22 @@ Verified after, by `curl` with a cache-busting query: all six files byte-identic
 `www` byte-identical to `site/index.html`; nine `class="card"`; the `atp` label present; one
 `<script`, the JSON-LD block; masthead 1.11.2; 0 matches for `beacon.min.js`. The figure drift
 check run against the served page: the three known rows only.
+
+## 1.21.2 — 2026-12-19 — two corrections in the public CV
+
+Version ID `b230a0ee-26c0-4cce-bbe0-d5a4126a271a`, deployed from `main` through `tools/predeploy.py`
+(1.21.2 against a live 1.21.1). Two assets uploaded: `/index.html` (the masthead stamp only) and
+`/cv.pdf`. Tony approved both corrections on 2026-12-19: agent-directed work began in May 2026 (the
+CV said April), and the award is the "Endowment for Basic Sciences Teaching Award" (the CV said
+"Basic Science"). A text diff against the previous live copy shows those two lines and the footer
+date, nothing else. 13 pages, 544,832 bytes, MD5 `db271b6aec7a9100dd6629b61e958ed3`.
+
+`tools/make_public_cv.py`: positive control 15/15 names found in the unredacted source, 0/15 in the
+published copy, co-author citations intact, header line present.
+
+Verified after, by `curl` with a cache-busting query: `/`, `/robots.txt`, `/sitemap.xml`, `/thanks`,
+`/cv.pdf` and `/resume.pdf` byte-identical to `site/` on the apex and on `www`; both corrected lines
+read back off the live PDF.
 
 ## 1.21.1 — 2026-12-19 — two open-access papers on volatile metabolomics of melanoma
 
